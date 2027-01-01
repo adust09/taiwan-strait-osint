@@ -233,6 +233,8 @@ import { SigintPopup } from '@/components/MaplibreViewer/popups/SigintPopup';
 import { CorrelationPopup } from '@/components/MaplibreViewer/popups/CorrelationPopup';
 import { WastewaterPopup } from '@/components/MaplibreViewer/popups/WastewaterPopup';
 import { MilitaryBasePopup } from '@/components/MaplibreViewer/popups/MilitaryBasePopup';
+import { ShelterPopup } from '@/components/MaplibreViewer/popups/ShelterPopup';
+import { fetchPreparednessShelters } from '@/lib/preparednessClient';
 import { RegionDossierPanel } from '@/components/MaplibreViewer/popups/RegionDossierPanel';
 import { GtRiskPopup } from '@/components/MaplibreViewer/popups/GtRiskPopup';
 import { routeReportGeoJSON, useRouteReport } from '@/lib/routeReport';
@@ -485,6 +487,9 @@ function useFeedIds(fc: GeoJSON.FeatureCollection | null, enabled: boolean, abov
 const MaplibreViewer = ({
   activeLayers,
   activeStyle,
+  appMode = 'analyst',
+  preparednessLayers,
+  initialView,
   projection = 'GLOBE',
   activeFilters,
   onEntityClick,
@@ -549,13 +554,15 @@ const MaplibreViewer = ({
 
   const initialViewState = useMemo<ViewState>(
     () => ({
-      longitude: 0,
-      latitude: 20,
-      zoom: 2,
+      longitude: initialView?.longitude ?? 0,
+      latitude: initialView?.latitude ?? 20,
+      zoom: initialView?.zoom ?? 2,
       bearing: 0,
       pitch: 0,
       padding: { top: 0, bottom: 0, left: 0, right: 0 },
     }),
+    // Mount-only camera: later moves come from flyToLocation / user gestures.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
   const viewStateRef = useRef<ViewState>(initialViewState);
@@ -648,6 +655,13 @@ const MaplibreViewer = ({
       updateBounds();
     }
   }, [backendViewportSyncEnabled, updateBounds]);
+
+  const preparednessActive = Boolean(
+    preparednessLayers && (preparednessLayers.taiwan || preparednessLayers.japanEmergency || preparednessLayers.japanShelter),
+  );
+  useEffect(() => {
+    if (preparednessActive) updateBounds();
+  }, [preparednessActive, updateBounds]);
 
   const viirsProbeDayKey = new Date().toISOString().slice(0, 10);
   useEffect(() => {
@@ -1491,6 +1505,34 @@ const MaplibreViewer = ({
     ? data?.telegram_osint?.posts
     : undefined;
 
+  const [preparednessGeoJSON, setPreparednessGeoJSON] = useState<GeoJSON.FeatureCollection | null>(null);
+  useEffect(() => {
+    const worldBounds = mapBounds[0] <= -179 && mapBounds[1] <= -89 && mapBounds[2] >= 179 && mapBounds[3] >= 89;
+    if (!mapReady || worldBounds || !preparednessLayers || !preparednessActive || mapZoom < 4) {
+      setPreparednessGeoJSON(null);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      fetchPreparednessShelters({
+        bbox: mapBounds,
+        layers: preparednessLayers,
+        limit: 2500,
+        signal: controller.signal,
+      })
+        .then((payload) => {
+          if (!controller.signal.aborted) setPreparednessGeoJSON(payload);
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setPreparednessGeoJSON(null);
+        });
+    }, 300);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [mapBounds, mapReady, mapZoom, preparednessActive, preparednessLayers]);
+
   const [submarineCablesGeoJSON, setSubmarineCablesGeoJSON] = useState<GeoJSON.FeatureCollection | null>(null);
   useEffect(() => {
     if (!activeLayers.submarine_cables) {
@@ -2123,6 +2165,7 @@ const MaplibreViewer = ({
     malwareGeoJSON && 'malware-clusters',
     malwareGeoJSON && 'malware-layer',
     submarineCablesGeoJSON && 'submarine-cables-layer',
+    preparednessGeoJSON && 'preparedness-shelter-layer',
     sarAnomaliesGeoJSON && 'sar-anomalies-layer',
     sarAoisGeoJSON && 'sar-aois-fill',
     aiIntelGeoJSON && 'ai-intel-clusters',
@@ -2819,6 +2862,7 @@ const MaplibreViewer = ({
   );
   useImperativeSource(mapForHook, 'news-ground', newsGroundGeoJSON, 150);
   useImperativeSource(mapForHook, 'submarine-cables-source', submarineCablesGeoJSON, 600);
+  useImperativeSource(mapForHook, 'preparedness-shelters', preparednessGeoJSON, 120);
   useImperativeSource(mapForHook, 'ships', shipsGeoJSON, 75);
   useImperativeSource(mapForHook, 'meshtastic-source', meshtasticGeoJSON, 60);
   useImperativeSource(mapForHook, 'aprs-source', aprsGeoJSON, 60);
@@ -3053,6 +3097,7 @@ const MaplibreViewer = ({
             '<a href="https://aisstream.io" target="_blank" rel="noopener">aisstream.io</a>',
             '<a href="https://meshtastic.liamcottle.net" target="_blank" rel="noopener">Meshtastic map by Liam Cottle</a>',
             'NASA · NOAA · USGS · GDELT',
+            appMode === 'civilian' ? ' shelters: <a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener">GSI (Japan)</a> · <a href="https://adr.npa.gov.tw/adr-web/ShelterInfo.html" target="_blank" rel="noopener">NPA (Taiwan)</a>' : '',
             '<a href="https://github.com/BigBodyCobain/Shadowbroker/blob/main/DATA-ATTRIBUTION.md" target="_blank" rel="noopener">full sources</a>',
           ]}
         />
@@ -5193,6 +5238,46 @@ const MaplibreViewer = ({
           />
         </Source>
 
+        {/* Preparedness shelters — Taiwan air-defence registry + Japan GSI designated sites */}
+        <Source id="preparedness-shelters" type="geojson" data={EMPTY_FC}>
+          <Layer
+            id="preparedness-shelter-layer"
+            type="circle"
+            paint={{
+              'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 3.5, 8, 5, 12, 7, 15, 9],
+              'circle-color': [
+                'match',
+                ['get', 'kind'],
+                'air_raid', '#f59e0b',
+                'emergency', '#22c55e',
+                'shelter', '#38bdf8',
+                '#e2e8f0',
+              ],
+              'circle-opacity': 0.82,
+              'circle-stroke-width': 1,
+              'circle-stroke-color': 'rgba(4, 9, 18, 0.9)',
+            }}
+          />
+          <Layer
+            id="preparedness-shelter-label"
+            type="symbol"
+            minzoom={12}
+            layout={{
+              'text-field': ['get', 'name'],
+              'text-font': ['Noto Sans Bold'],
+              'text-size': 10,
+              'text-offset': [0, 1.1],
+              'text-anchor': 'top',
+              'text-allow-overlap': false,
+            }}
+            paint={{
+              'text-color': '#f8fafc',
+              'text-halo-color': 'rgba(0, 0, 0, 0.9)',
+              'text-halo-width': 1,
+            }}
+          />
+        </Source>
+
         {/* Ships — rendered below flights (water surface level) */}
         <Source
           id="ships"
@@ -6895,6 +6980,13 @@ const MaplibreViewer = ({
               />
             );
           })()}
+
+        {selectedEntity?.type === 'shelter' && (
+          <ShelterPopup
+            shelter={(selectedEntity.extra || {}) as Record<string, unknown>}
+            onClose={() => onEntityClick?.(null)}
+          />
+        )}
 
         {/* Ukraine Air Raid Alert popup */}
         {selectedEntity?.type === 'ukraine_alert' &&

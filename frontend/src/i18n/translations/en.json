@@ -2,7 +2,13 @@
   "brand": {
     "title": "S H A D O W  B R O K E R",
     "subtitle": "GLOBAL THREAT INTERCEPT",
-    "systemMetrics": "OPTIC VIS:113 SRC:180 DENS:1.42 0.8ms"
+    "systemMetrics": "OPTIC VIS:113 SRC:180 DENS:1.42 0.8ms",
+    "civilianWordmark": "STRAIT",
+    "civilianAccent": "WATCH",
+    "civilianSubtitle": "TAIWAN STRAIT PREPAREDNESS",
+    "analystWordmark": "STRAIT",
+    "analystAccent": "WATCH",
+    "analystSubtitle": "ANALYST MODE · FORK OF SHADOWBROKER"
   },
   "nav": {
     "layers": "LAYERS",
@@ -372,7 +378,9 @@
       "error": "Voice link fault",
       "quota-capped": "Session cost cap reached"
     },
-    "hint": { "ptt": "HOLD CTRL TO SPEAK · CLICK FOR CONSOLE" },
+    "hint": {
+      "ptt": "HOLD CTRL TO SPEAK · CLICK FOR CONSOLE"
+    },
     "badge": {
       "txtTitle": "Text mode — no voice provider",
       "noAiTitle": "No AI connected — click VOICE to set up",
@@ -389,8 +397,12 @@
       "costIncomplete": "session torn down mid-response — no fabricated tokens",
       "changeModel": "Change model"
     },
-    "composer": { "placeholder": "Type a command, or hold Ctrl to talk" },
-    "tooltip": { "optInRequired": "Click to set up voice." },
+    "composer": {
+      "placeholder": "Type a command, or hold Ctrl to talk"
+    },
+    "tooltip": {
+      "optInRequired": "Click to set up voice."
+    },
     "dictation": {
       "start": "Speak a command",
       "stop": "Finish command",
@@ -458,15 +470,28 @@
       "currentProvider": "Active:",
       "done": "Voice is on — hold Ctrl and talk."
     },
-    "freshness": { "live": "live", "aging": "aging", "stale": "stale", "unknown": "unknown" },
-    "turn": { "you": "OP", "sys": "SYS", "toolOk": "OK", "toolFail": "FAILED", "faultLeadIn": "Voice hit a problem:" },
+    "freshness": {
+      "live": "live",
+      "aging": "aging",
+      "stale": "stale",
+      "unknown": "unknown"
+    },
+    "turn": {
+      "you": "OP",
+      "sys": "SYS",
+      "toolOk": "OK",
+      "toolFail": "FAILED",
+      "faultLeadIn": "Voice hit a problem:"
+    },
     "states": {
       "optInRequired": "VOICE OFF",
       "leanMode": "LEAN MODE",
       "error": "FAULT",
       "quotaCapped": "$ CAP"
     },
-    "shortcut": { "desc": "Hold to talk (voice console)" }
+    "shortcut": {
+      "desc": "Hold to talk (voice console)"
+    }
   },
   "santa": {
     "title": "Santa tracker",
@@ -488,5 +513,114 @@
     "show": "Show Santa",
     "southKorea": "South Korea",
     "close": "Close"
+  },
+  "appMode": {
+    "label": "MODE",
+    "language": "LANGUAGE",
+    "civilian": "CIVILIAN",
+    "analyst": "ANALYST",
+    "toAnalyst": "ANALYST MODE",
+    "toCivilian": "CIVILIAN MODE",
+    "analystLocked": "Admin key required",
+    "enterTitle": "Enter analyst mode",
+    "enterHint": "Analyst mode exposes the full ShadowBroker OSINT surface. Enter the admin key configured for this deployment.",
+    "adminKey": "Admin key",
+    "unlock": "UNLOCK",
+    "cancel": "CANCEL",
+    "unlocking": "CHECKING...",
+    "invalidKey": "Invalid admin key or session unavailable.",
+    "publicNotice": "Civilian mode shows read-only preparedness information.",
+    "civilianBadge": "CIVILIAN MODE",
+    "analystBadge": "ANALYST MODE",
+    "notConfigured": "No admin key is configured on this deployment."
+  },
+  "preparedness": {
+    "title": "PREPAREDNESS",
+    "subtitle": "Shelters · official alerts · contacts",
+    "tabs": {
+      "shelters": "SHELTERS",
+      "alerts": "ALERTS",
+      "contacts": "CONTACTS",
+      "prepare": "PREPARE"
+    },
+    "shelters": {
+      "title": "Find shelters",
+      "geolocate": "USE MY LOCATION",
+      "locating": "LOCATING...",
+      "locationDenied": "Location permission denied. Pick a region below.",
+      "locationUnavailable": "Location unavailable. Pick a region below.",
+      "nearest": "Nearest shelters",
+      "noResults": "No shelters found nearby.",
+      "distance": "{km} km",
+      "showOnMap": "Show on map",
+      "layers": "Map layers",
+      "twAirRaid": "Taiwan air-defence shelters",
+      "jpEmergency": "Japan designated emergency sites",
+      "jpShelter": "Japan designated shelters",
+      "region": "Jump to region",
+      "count": "{count} records",
+      "zoomHint": "Zoom in to load shelters for this area.",
+      "disclaimer": "Shelters are public registry points, not guaranteed open or reachable. Follow local authorities.",
+      "officialMap": "Official shelter map",
+      "japanOnlyNote": "Japan's designated shelters are not nationality-specific.",
+      "fetchFailed": "Could not load nearby shelters. Check your connection and try again."
+    },
+    "alerts": {
+      "title": "Official alerts",
+      "refresh": "REFRESH",
+      "loading": "Loading official feeds...",
+      "empty": "No active alerts retrieved. Check official links below.",
+      "error": "Some official feeds could not be reached.",
+      "fetched": "Updated {time}",
+      "source": "Source",
+      "open": "Open source",
+      "officialLinks": "Official links",
+      "earthquake": "Earthquake"
+    },
+    "contacts": {
+      "title": "Emergency contacts",
+      "audience": "Who / where are you?",
+      "emergencyNumbers": "Emergency numbers",
+      "keyContacts": "Key contacts",
+      "officialLinks": "Official links",
+      "call": "CALL",
+      "source": "Source",
+      "hoursNote": "Emergency numbers are for urgent danger. Do not call for general enquiries."
+    },
+    "prepare": {
+      "title": "Prepare",
+      "checklist": "Checklist",
+      "links": "Official registration & links",
+      "offlineNote": "Save shelter locations and contacts offline. Mobile networks may fail."
+    },
+    "kinds": {
+      "air_raid": "Taiwan air-defence shelter",
+      "emergency": "Japan emergency evacuation site",
+      "shelter": "Japan designated shelter"
+    },
+    "hazards": {
+      "flood": "Flood",
+      "landslide": "Landslide",
+      "storm_surge": "Storm surge",
+      "earthquake": "Earthquake",
+      "tsunami": "Tsunami",
+      "large_fire": "Large fire",
+      "inland_flood": "Inland flooding",
+      "volcano": "Volcanic"
+    },
+    "popup": {
+      "kind": "Type",
+      "address": "Address",
+      "municipality": "Municipality",
+      "capacity": "Capacity",
+      "floor": "Underground floors",
+      "category": "Category",
+      "hazards": "Supported hazards",
+      "accepted": "Accepted evacuees",
+      "note": "Notes",
+      "source": "Source",
+      "disclaimer": "Public registry point. Opening status and access are not guaranteed."
+    },
+    "readOnly": "READ-ONLY"
   }
 }

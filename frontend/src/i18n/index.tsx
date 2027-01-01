@@ -3,11 +3,13 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react';
 import en from './translations/en.json';
 import zhCN from './translations/zh-CN.json';
+import zhTW from './translations/zh-TW.json';
+import ja from './translations/ja.json';
 import fr from './translations/fr.json';
 import fa from './translations/fa.json';
 import es from './translations/es.json';
 
-export type Locale = 'en' | 'zh-CN' | 'fr' | 'fa' | 'es';
+export type Locale = 'en' | 'zh-TW' | 'ja' | 'zh-CN' | 'fr' | 'fa' | 'es';
 
 /** Locales that read right-to-left. Used to set <html dir> and lang. */
 const RTL_LOCALES: ReadonlySet<Locale> = new Set(['fa']);
@@ -36,6 +38,8 @@ const RTL_LOCALES: ReadonlySet<Locale> = new Set(['fa']);
  *      be rejected.
  */
 export const LOCALES: ReadonlyArray<{ code: Locale; label: string }> = [
+  { code: 'zh-TW', label: '繁體中文' },
+  { code: 'ja', label: '日本語' },
   { code: 'en', label: 'English' },
   { code: 'zh-CN', label: '中文 (简体)' },
   { code: 'fr', label: 'Français' },
@@ -47,6 +51,8 @@ export const LOCALES: ReadonlyArray<{ code: Locale; label: string }> = [
 // resolve() walks arbitrary dot paths, so leaves only need to be strings.
 const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
   en,
+  'zh-TW': zhTW,
+  ja,
   'zh-CN': zhCN,
   fr,
   fa,
@@ -57,17 +63,21 @@ function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && LOCALES.some((entry) => entry.code === value);
 }
 
-function resolve(obj: Record<string, unknown>, path: string): string {
+function resolveOrNull(obj: Record<string, unknown>, path: string): string | null {
   const parts = path.split('.');
   let current: unknown = obj;
   for (const part of parts) {
     if (current && typeof current === 'object' && part in (current as Record<string, unknown>)) {
       current = (current as Record<string, unknown>)[part];
     } else {
-      return path; // fallback to key
+      return null;
     }
   }
-  return typeof current === 'string' ? current : path;
+  return typeof current === 'string' ? current : null;
+}
+
+function resolve(obj: Record<string, unknown>, path: string): string {
+  return resolveOrNull(obj, path) ?? resolveOrNull(en as unknown as Record<string, unknown>, path) ?? path;
 }
 
 interface I18nContextValue {
@@ -97,18 +107,34 @@ const I18nContext = createContext<I18nContextValue>({
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>(() => {
-    if (typeof window === 'undefined') return 'en';
-    const saved = localStorage.getItem('sb_locale');
-    if (isLocale(saved)) return saved;
-    // Auto-detect browser language. Only matches locales we actually
-    // ship — anything else falls through to English.
-    const browserLang = (navigator.language || '').toLowerCase();
-    const match = LOCALES.find((entry) =>
-      entry.code !== 'en' && browserLang.startsWith(entry.code.toLowerCase().split('-')[0]),
-    );
-    return match ? match.code : 'en';
-  });
+  // Start with English on both server and first client render so hydration
+  // matches, then apply the saved/browser locale after mount.
+  const [locale, setLocale] = useState<Locale>('en');
+
+  useEffect(() => {
+    let next: Locale = 'en';
+    try {
+      const saved = localStorage.getItem('sb_locale');
+      if (isLocale(saved)) {
+        next = saved;
+      } else {
+        const browserLang = (navigator.language || '').toLowerCase();
+        if (browserLang.startsWith('ja')) next = 'ja';
+        else if (browserLang.startsWith('zh-tw') || browserLang.startsWith('zh-hk') || browserLang.startsWith('zh-hant')) next = 'zh-TW';
+        else if (browserLang.startsWith('zh')) next = 'zh-CN';
+        else {
+          const match = LOCALES.find((entry) =>
+            !['en', 'ja', 'zh-TW', 'zh-CN'].includes(entry.code) &&
+            browserLang.startsWith(entry.code.toLowerCase().split('-')[0]),
+          );
+          next = match ? match.code : 'en';
+        }
+      }
+    } catch {
+      next = 'en';
+    }
+    setLocale(next);
+  }, []);
 
   const handleSetLocale = useCallback((newLocale: Locale) => {
     if (!isLocale(newLocale)) return;

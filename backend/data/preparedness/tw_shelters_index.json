@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "source": {
+    "title": "全國防空避難設施（地方政府開放資料・內政部警政署防空避難專區）",
+    "source_page": "https://adr.npa.gov.tw/adr-web/ShelterInfo.html",
+    "open_data_index": "https://data.gov.tw/applications/136114",
+    "fallback_dataset": "https://github.com/kiang/npa.gov.tw (MIT; data from NPA public map)",
+    "license_note": "地方政府開放資料依政府資料開放授權條款第1版；部分縣市經 NPA 公開地圖備份整理，授權狀態請以原始資料集為準。",
+    "generated_at": "2026-12-31",
+    "note": "座標為公開登錄點位，不代表入口、目前開放狀態或可用容量。平時不可擅自進入私有建築。"
+  },
+  "total": 80737,
+  "counties": [
+    {
+      "name": "南投縣",
+      "count": 461,
+      "source": "npa-map"
+    },
+    {
+      "name": "嘉義市",
+      "count": 2622,
+      "source": "npa-map"
+    },
+    {
+      "name": "嘉義縣",
+      "count": 596,
+      "source": "npa-map"
+    },
+    {
+      "name": "基隆市",
+      "count": 1121,
+      "source": "npa-map"
+    },
+    {
+      "name": "宜蘭縣",
+      "count": 631,
+      "source": "npa-map"
+    },
+    {
+      "name": "屏東縣",
+      "count": 1648,
+      "source": "official-open-data"
+    },
+    {
+      "name": "彰化縣",
+      "count": 3066,
+      "source": "official-open-data"
+    },
+    {
+      "name": "新北市",
+      "count": 9550,
+      "source": "official-open-data"
+    },
+    {
+      "name": "新竹市",
+      "count": 2091,
+      "source": "npa-map"
+    },
+    {
+      "name": "新竹縣",
+      "count": 1407,
+      "source": "npa-map"
+    },
+    {
+      "name": "桃園市",
+      "count": 5983,
+      "source": "official-open-data"
+    },
+    {
+      "name": "澎湖縣",
+      "count": 446,
+      "source": "npa-map"
+    },
+    {
+      "name": "臺中市",
+      "count": 10225,
+      "source": "npa-map"
+    },
+    {
+      "name": "臺北市",
+      "count": 22461,
+      "source": "official-open-data"
+    },
+    {
+      "name": "臺南市",
+      "count": 6777,
+      "source": "npa-map"
+    },
+    {
+      "name": "臺東縣",
+      "count": 291,
+      "source": "npa-map"
+    },
+    {
+      "name": "花蓮縣",
+      "count": 1147,
+      "source": "npa-map"
+    },
+    {
+      "name": "苗栗縣",
+      "count": 2259,
+      "source": "npa-map"
+    },
+    {
+      "name": "連江縣",
+      "count": 68,
+      "source": "npa-map"
+    },
+    {
+      "name": "金門縣",
+      "count": 134,
+      "source": "npa-map"
+    },
+    {
+      "name": "雲林縣",
+      "count": 661,
+      "source": "npa-map"
+    },
+    {
+      "name": "高雄市",
+      "count": 7092,
+      "source": "npa-map"
+    }
+  ]
+}

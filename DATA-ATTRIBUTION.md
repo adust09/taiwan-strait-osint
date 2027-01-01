@@ -129,3 +129,18 @@ If you represent a data provider and have concerns about how ShadowBroker
 uses your data, please open an issue or contact the maintainer at
 `bigbodycobain@gmail.com`. We will respond promptly and, if needed, adjust
 usage or remove the source.
+
+---
+
+## Preparedness mode data (StraitWatch fork)
+
+| Source | URL | Licence / Terms | Notes |
+|---|---|---|---|
+| Taiwan county air-defence shelter open data | https://data.gov.tw/applications/136114 | 政府資料開放授權條款-第1版 (OGDL v1) where explicitly published | Taipei, New Taipei, Taoyuan, Changhua and Pingtung exports were used directly; other counties come from the NPA public map backup below. |
+| NPA 防空避難專區 / `kiang/npa.gov.tw` | https://adr.npa.gov.tw/adr-web/ShelterInfo.html · https://github.com/kiang/npa.gov.tw | Repository code MIT; NPA public map data has no explicit open licence | Verify before public redistribution. Points are registry locations, not entrances. |
+| 国土地理院 指定緊急避難場所・指定避難所データ | https://www.gsi.go.jp/bousaichiri/hinanbasho.html | 国土地理院コンテンツ利用規約 (attribution required) | Normalised from https://github.com/motohasystem/jp-shelter-api (MIT conversion), snapshot 2026-12-01. |
+| NCDR 民生示警公開資料平台 | https://alerts.ncdr.nat.gov.tw/ | Public Domain per feed metadata | Live alert titles/summaries are rendered with source links. |
+| Japan Meteorological Agency earthquake list | https://www.jma.go.jp/bosai/quake/data/list.json | JMA public data | Latest five earthquakes only; warnings must be checked on JMA. |
+
+Curated emergency contacts and checklists link to official sources; see
+`backend/data/preparedness/preparedness_content.json` and `docs/PREPAREDNESS.md`.

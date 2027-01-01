@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { I18nProvider, LOCALES, useTranslation, type Locale } from '@/i18n';
 
@@ -29,9 +29,11 @@ describe('I18nProvider', () => {
     localStorage.clear();
   });
 
-  it('exposes a non-empty LOCALES registry with en and zh-CN', () => {
+  it('exposes a non-empty LOCALES registry with zh-TW, ja, en and zh-CN', () => {
     const codes = LOCALES.map((l) => l.code);
     expect(codes).toContain('en');
+    expect(codes).toContain('zh-TW');
+    expect(codes).toContain('ja');
     expect(codes).toContain('zh-CN');
     // Native labels — used by the language picker. These must be set
     // so the picker shows the native language name regardless of
@@ -51,16 +53,48 @@ describe('I18nProvider', () => {
     expect(screen.getByTestId('locale').textContent).toBe('en');
   });
 
-  it('auto-detects zh-CN when browser language starts with "zh"', () => {
+  it('auto-detects zh-TW for Traditional Chinese browsers', () => {
     Object.defineProperty(navigator, 'language', { value: 'zh-TW', configurable: true });
+    render(
+      <I18nProvider>
+        <Probe keyToRender="preparedness.tabs.shelters" />
+      </I18nProvider>,
+    );
+    expect(screen.getByTestId('locale').textContent).toBe('zh-TW');
+    expect(screen.getByTestId('translated').textContent).toBe('避難所');
+  });
+
+  it('auto-detects Japanese browsers', () => {
+    Object.defineProperty(navigator, 'language', { value: 'ja-JP', configurable: true });
+    render(
+      <I18nProvider>
+        <Probe keyToRender="preparedness.tabs.shelters" />
+      </I18nProvider>,
+    );
+    expect(screen.getByTestId('locale').textContent).toBe('ja');
+    expect(screen.getByTestId('translated').textContent).toBe('避難所');
+  });
+
+  it('auto-detects zh-CN for Simplified Chinese browsers', () => {
+    Object.defineProperty(navigator, 'language', { value: 'zh-CN', configurable: true });
     render(
       <I18nProvider>
         <Probe keyToRender="settings.title" />
       </I18nProvider>,
     );
-    // "zh-TW" should match the zh prefix and resolve to our zh-CN bundle
-    // (we ship only one Chinese variant for now).
     expect(screen.getByTestId('locale').textContent).toBe('zh-CN');
+  });
+
+  it('falls back to English when a locale bundle omits a key', () => {
+    Object.defineProperty(navigator, 'language', { value: 'ja-JP', configurable: true });
+    render(
+      <I18nProvider>
+        <Probe keyToRender="gtLean.title" />
+      </I18nProvider>,
+    );
+    expect(screen.getByTestId('translated').textContent).toBe(
+      'Enable Derived OSINT on a lean node?',
+    );
   });
 
   it('honors a previously saved localStorage choice over auto-detect', () => {

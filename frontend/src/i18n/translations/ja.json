@@ -1,0 +1,377 @@
+{
+  "brand": {
+    "title": "S H A D O W  B R O K E R",
+    "subtitle": "グローバル脅威インターセプト",
+    "systemMetrics": "光学 可視:113 ソース:180 密度:1.42 0.8ms",
+    "civilianWordmark": "STRAIT",
+    "civilianAccent": "WATCH",
+    "civilianSubtitle": "台湾海峡 防災・準備",
+    "analystWordmark": "STRAIT",
+    "analystAccent": "WATCH",
+    "analystSubtitle": "アナリストモード · SHADOWBROKER フォーク"
+  },
+  "nav": {
+    "layers": "レイヤー",
+    "intel": "インテル",
+    "markets": "マーケット",
+    "dataLayers": "データレイヤー",
+    "prioritizingMapFeeds": "地図フィードを優先読み込み中",
+    "restoreUi": "UIを復元"
+  },
+  "controls": {
+    "updates": "更新",
+    "checking": "確認中...",
+    "upToDate": "最新です",
+    "checkFailed": "確認失敗",
+    "node": "ノード",
+    "terminal": "端末",
+    "coordinates": "座標",
+    "location": "場所",
+    "style": "スタイル",
+    "projection": "表示",
+    "solar": "太陽",
+    "hoverMap": "地図上を移動...",
+    "na": "N/A"
+  },
+  "update": {
+    "downloadInstaller": "インストーラーをダウンロード",
+    "installUpdate": "更新をインストール",
+    "autoUpdate": "自動更新",
+    "viewRelease": "リリースを見る",
+    "manualDownload": "手動ダウンロード",
+    "cancel": "キャンセル",
+    "tryAgain": "再試行",
+    "downloadingUpdate": "更新をダウンロード中...",
+    "restarting": "再起動中...",
+    "updateFailed": "更新失敗",
+    "dockerUpdate": "Docker 更新",
+    "dockerUpdateDetail": "Docker コンテナは新しいイメージを取得して更新します。ホストマシンで次を実行してください:"
+  },
+  "status": {
+    "off": "オフ",
+    "solo": "ソロ",
+    "connected": "接続済み",
+    "syncing": "同期中",
+    "forkStop": "フォーク停止",
+    "syncIssue": "同期問題",
+    "active": "アクティブ",
+    "participant": "参加ノード",
+    "nodeOff": "ノード • オフ",
+    "bootstrapWarning": "ノード • ブートストラップ警告"
+  },
+  "backend": {
+    "offline": "バックエンドオフライン — バックエンドサーバーに接続できません。バックエンドコンテナが稼働しているか、BACKEND_URL が正しいか確認してください。"
+  },
+  "settings": {
+    "title": "設定",
+    "close": "閉じる",
+    "general": "一般",
+    "feeds": "フィード",
+    "shodan": "Shodan",
+    "sar": "SAR",
+    "infonet": "Infonet",
+    "about": "このアプリについて"
+  },
+  "legend": {
+    "title": "凡例",
+    "close": "閉じる"
+  },
+  "onboarding": {
+    "welcome": "StraitWatch へようこそ",
+    "getStarted": "はじめる"
+  },
+  "news": {
+    "title": "ニュース",
+    "noResults": "結果なし",
+    "searchPlaceholder": "ニュースを検索..."
+  },
+  "filters": {
+    "title": "データフィルター",
+    "clear": "クリア",
+    "all": "すべて"
+  },
+  "map": {
+    "findLocate": "検索 / 移動",
+    "searchPlaceholder": "場所・座標・コールサインを検索…",
+    "measure": "距離測定",
+    "clearMeasure": "測定をクリア"
+  },
+  "appMode": {
+    "label": "モード",
+    "language": "言語",
+    "civilian": "一般",
+    "analyst": "アナリスト",
+    "toAnalyst": "アナリストモード",
+    "toCivilian": "一般モード",
+    "analystLocked": "管理者キーが必要",
+    "enterTitle": "アナリストモードに入る",
+    "enterHint": "アナリストモードでは ShadowBroker の OSINT 機能をすべて表示します。この環境に設定された管理者キーを入力してください。",
+    "adminKey": "管理者キー",
+    "unlock": "ロック解除",
+    "cancel": "キャンセル",
+    "unlocking": "確認中...",
+    "invalidKey": "管理者キーが無効か、セッションを利用できません。",
+    "publicNotice": "一般モードは読み取り専用の防災・準備情報を表示します。",
+    "civilianBadge": "一般モード",
+    "analystBadge": "アナリストモード",
+    "notConfigured": "この環境には管理者キーが設定されていません。"
+  },
+  "preparedness": {
+    "title": "防災・準備",
+    "subtitle": "避難所 · 公式警報 · 緊急連絡先",
+    "tabs": {
+      "shelters": "避難所",
+      "alerts": "公式警報",
+      "contacts": "緊急連絡先",
+      "prepare": "備える"
+    },
+    "shelters": {
+      "title": "避難所を探す",
+      "geolocate": "現在地を使う",
+      "locating": "測位中...",
+      "locationDenied": "位置情報の利用が拒否されました。下の地域を選択してください。",
+      "locationUnavailable": "現在地を取得できません。下の地域を選択してください。",
+      "nearest": "近くの避難所",
+      "noResults": "近くに避難所が見つかりませんでした。",
+      "distance": "{km} km",
+      "showOnMap": "地図に表示",
+      "layers": "地図レイヤー",
+      "twAirRaid": "台湾 防空避難施設",
+      "jpEmergency": "日本 指定緊急避難場所",
+      "jpShelter": "日本 指定避難所",
+      "region": "地域へ移動",
+      "count": "{count} 件",
+      "zoomHint": "この地域の避難所を読み込むには拡大してください。",
+      "disclaimer": "避難所は公開された登録点であり、開設や到達を保証するものではありません。自治体の指示に従ってください。",
+      "officialMap": "公式の避難所マップ",
+      "japanOnlyNote": "日本の指定避難所は国籍別ではありません。",
+      "fetchFailed": "近くの避難所を読み込めませんでした。接続を確認して再試行してください。"
+    },
+    "alerts": {
+      "title": "公式警報",
+      "refresh": "更新",
+      "loading": "公式フィードを読み込み中...",
+      "empty": "現在有効な警報を取得できませんでした。下の公式リンクを確認してください。",
+      "error": "一部の公式フィードに接続できませんでした。",
+      "fetched": "更新 {time}",
+      "source": "出典",
+      "open": "出典を開く",
+      "officialLinks": "公式リンク",
+      "earthquake": "地震"
+    },
+    "contacts": {
+      "title": "緊急連絡先",
+      "audience": "あなたは誰／どこにいますか？",
+      "emergencyNumbers": "緊急電話番号",
+      "keyContacts": "主な連絡窓口",
+      "officialLinks": "公式リンク",
+      "call": "発信",
+      "source": "出典",
+      "hoursNote": "緊急電話は危急時のためのものです。一般的な問い合わせには使用しないでください。"
+    },
+    "prepare": {
+      "title": "備える",
+      "checklist": "チェックリスト",
+      "links": "公式の登録・リンク",
+      "offlineNote": "避難所の場所と連絡先はオフラインでも見られるように保存してください。携帯ネットワークが使えない場合があります。"
+    },
+    "kinds": {
+      "air_raid": "台湾 防空避難施設",
+      "emergency": "日本 指定緊急避難場所",
+      "shelter": "日本 指定避難所"
+    },
+    "hazards": {
+      "flood": "洪水",
+      "landslide": "土砂災害",
+      "storm_surge": "高潮",
+      "earthquake": "地震",
+      "tsunami": "津波",
+      "large_fire": "大規模な火事",
+      "inland_flood": "内水氾濫",
+      "volcano": "火山現象"
+    },
+    "popup": {
+      "kind": "種類",
+      "address": "住所",
+      "municipality": "市町村",
+      "capacity": "収容人数",
+      "floor": "地下階数",
+      "category": "カテゴリ",
+      "hazards": "対応災害",
+      "accepted": "受入対象者",
+      "note": "備考",
+      "source": "出典",
+      "disclaimer": "公開登録点です。開設状況や入場可否は保証されません。"
+    },
+    "readOnly": "読み取り専用"
+  },
+  "layers": {
+    "resetToDefaults": "レイヤーを初期値に戻す",
+    "aircraft": "航空機",
+    "commercialFlights": "民間航空機",
+    "privateAircraft": "プライベート機",
+    "privateJets": "プライベートジェット",
+    "militaryFlights": "軍用機",
+    "trackedAircraft": "追跡航空機",
+    "gpsJamming": "GPSジャミング",
+    "maritime": "船舶",
+    "militaryVessels": "軍艦",
+    "cargoShips": "貨物船",
+    "civilianShips": "一般船舶",
+    "passengerShips": "旅客船",
+    "trackedYachts": "追跡ヨット",
+    "fishingActivity": "漁業活動",
+    "space": "宇宙",
+    "satellites": "衛星",
+    "gibsImagery": "GIBS衛星画像",
+    "highresSatellite": "高解像度衛星画像",
+    "sentinelHub": "Sentinel Hub",
+    "viirsNightlights": "VIIRS夜間光",
+    "hazards": "災害",
+    "earthquakes": "地震",
+    "fires": "火災",
+    "ukraineAlerts": "ウクライナ警報",
+    "weatherAlerts": "気象警報",
+    "volcanoes": "火山",
+    "airQuality": "大気質",
+    "infrastructure": "インフラ",
+    "cctv": "監視カメラ",
+    "datacenters": "データセンター",
+    "internetOutages": "インターネット障害",
+    "powerPlants": "発電所",
+    "militaryBases": "軍事基地",
+    "trains": "列車",
+    "broadcast": "TV・ラジオ",
+    "sigint": "SIGINT",
+    "kiwisdr": "KiwiSDR",
+    "pskReporter": "PSK Reporter",
+    "satnogs": "SatNOGS",
+    "tinygs": "TinyGS",
+    "scanners": "スキャナー",
+    "liveTv": "ライブTV",
+    "radioStations": "ラジオ局",
+    "watchTv": "視聴",
+    "listenRadio": "聴取",
+    "watchTvHint": "TVプレーヤーを開いてチャンネルを選択",
+    "listenRadioHint": "ラジオプレーヤーを開いて局を選択",
+    "meshtastic": "Meshtastic",
+    "aprs": "APRS",
+    "overlays": "オーバーレイ",
+    "ukraineFrontline": "ウクライナ前線",
+    "globalIncidents": "世界のインシデント",
+    "dayNight": "昼夜",
+    "correlations": "相関",
+    "contradictions": "矛盾",
+    "uapSightings": "UAP目撃",
+    "biosurveillance": "生物監視",
+    "wastewater": "下水疫学",
+    "crowdThreat": "CrowdThreat",
+    "shodanOverlay": "Shodanオーバーレイ",
+    "aiIntel": "AIインテル",
+    "sar": "SAR",
+    "roadCorridorTrends": "道路貨物トレンド",
+    "roadCorridorSource": "Copernicus S-2 · トレンド（ライブではない）",
+    "submarineCables": "海底ケーブル",
+    "malwareC2": "マルウェアC2",
+    "scmSuppliers": "サプライチェーン",
+    "cyberThreats": "サイバー脅威",
+    "telegramOsint": "Telegram OSINT",
+    "strategicRisk": "戦略リスクヒートマップ",
+    "derivedOsint": "派生OSINT（戦略リスク）",
+    "derivedOsintSource": "実験的 · 既定はオフ"
+  },
+  "meshChat": {
+    "title": "Meshtasticチャット",
+    "infonet": "Infonet",
+    "meshtastic": "Meshtastic",
+    "deadDrop": "Dead Drop",
+    "sendMessage": "送信",
+    "placeholder": "メッセージを入力..."
+  },
+  "watchlist": {
+    "title": "ウォッチリスト",
+    "empty": "項目なし",
+    "clear": "クリア"
+  },
+  "timeline": {
+    "title": "イベントタイムライン",
+    "noEvents": "イベントなし"
+  },
+  "sar": {
+    "title": "SAR地表変化検出",
+    "modeA": "カタログモード",
+    "modeB": "異常モード",
+    "aoiEditor": "AOI編集",
+    "addAoi": "AOI追加",
+    "groundDeformation": "地盤変動",
+    "waterChange": "水域変化",
+    "vegetation": "植生変化",
+    "damage": "被害評価",
+    "coherence": "コヒーレンス変化"
+  },
+  "telegram": {
+    "disclaimer": "警告: 以下の内容は公開Telegramチャンネルから読み込まれています。StraitWatch は内容を保管・検証・推奨しません。閲覧は自己責任で行ってください。",
+    "loadMedia": "メディアを見る (Telegram)",
+    "openOriginal": "Telegramで開く →",
+    "embedTitle": "Telegram投稿埋め込み",
+    "postsAtLocation": "この場所に {count} 件の投稿 — スクロールで続き",
+    "translatedFrom": "{lang} から翻訳",
+    "showOriginal": "原文を表示 ({lang})",
+    "showTranslation": "翻訳を表示"
+  },
+  "recon": {
+    "title": "調査ツールキット",
+    "proxyNote": "サーバー側プロキシ · ローカル運用者のみ"
+  },
+  "scm": {
+    "title": "サプライチェーン",
+    "allClear": "監視対象のTier 1/2ノードにリスク上昇はありません。",
+    "layerOff": "オフ — データレイヤーでサプライチェーンを有効にしてください。"
+  },
+  "shodan": {
+    "title": "Shodanコネクタ",
+    "searchPlaceholder": "デバイスを検索...",
+    "apiKeyRequired": "APIキーが必要",
+    "results": "件"
+  },
+  "ai": {
+    "title": "AIインテルパネル",
+    "connected": "接続済み",
+    "disconnected": "未接続"
+  },
+  "voice": {
+    "label": "AI/音声",
+    "micAria": {
+      "opt-in-required": "音声はオフ — クリックで設定",
+      "lean-unavailable": "メッシュ簡易モードでは音声を利用できません",
+      "idle": "音声コンソール — Ctrl長押しで話す、クリックで開く",
+      "connecting": "音声リンクに接続中",
+      "listening": "聞き取り中 — Ctrlを離して送信",
+      "thinking": "リクエストを処理中",
+      "speaking": "エージェントが発話中",
+      "error": "音声リンクの障害",
+      "quota-capped": "セッション費用上限に到達"
+    },
+    "hint": {
+      "ptt": "CTRL長押しで発話 · クリックでコンソール"
+    },
+    "badge": {
+      "txtTitle": "テキストモード — 音声プロバイダーなし",
+      "noAiTitle": "AI未接続 — 音声をクリックして設定",
+      "anthropicTxtTitle": "Claudeはテキスト専用 — コマンドを入力"
+    },
+    "panel": {
+      "title": "音声リンク",
+      "close": "音声コンソールを閉じる"
+    },
+    "composer": {
+      "placeholder": "コマンドを入力、またはCtrl長押しで話す"
+    },
+    "states": {
+      "optInRequired": "音声オフ",
+      "leanMode": "簡易モード",
+      "error": "障害",
+      "quotaCapped": "$上限"
+    }
+  }
+}
