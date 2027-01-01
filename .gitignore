@@ -87,6 +87,9 @@ cctv.db
 # MLS bindings, relay spools, caches) and MUST NOT be committed.
 # Only static reference datasets that ship with the repo are whitelisted.
 backend/data/*
+# StraitWatch preparedness snapshots (shelters, contacts, checklists).
+!backend/data/preparedness/
+!backend/data/preparedness/**
 # Country centre points for the Live TV layer (mledoze/countries, ODbL).
 !backend/data/country_centers.json
 !backend/data/datacenters.json
@@ -210,6 +213,8 @@ graphify-out/
 # ========================
 docs/*
 !docs/OUTBOUND_DATA.md
+!docs/PREPAREDNESS.md
+!docs/CLOUDFLARE.md
 !docs/HOMEPAGE_WIDGET.md
 !docs/production-hardening.md
 !docs/contributor-map.md
@@ -283,6 +288,9 @@ hermes-agent/
 
 # Compressed snapshot archives (can be 100 MB+)
 *.json.gz
+# Preparedness shelter snapshots are small, deterministic, and shipped.
+!backend/data/preparedness/*.json.gz
+!backend/data/preparedness/jp_shelters/*.json.gz
 
 # ──────────────────────────────────────────────────────────────────────
 # AI assistant / coding-agent scratch
@@ -315,3 +323,8 @@ backend/tests/test_carrier_tracker_region_centers.py
 
 # Generated from the installed MapLibre dependency by next.config.ts
 /frontend/public/maplibre-gl-worker.mjs
+
+# Cloudflare deployment local state
+cloudflare/.wrangler/
+cloudflare/.dev.vars
+cloudflare/.data/

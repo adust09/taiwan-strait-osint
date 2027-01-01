@@ -1,0 +1,18 @@
+{
+  "name": "straitwatch-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:static-data": "python3 ../scripts/cloudflare/build_static_data.py",
+    "build:frontend": "cd .. && NEXT_PUBLIC_CIVILIAN_ONLY=1 node desktop-shell/tauri-skeleton/scripts/build-frontend-export.cjs && cd cloudflare && npm run build:static-data",
+    "build": "npm run build:frontend",
+    "dev": "wrangler dev",
+    "deploy": "npm run build:frontend && wrangler deploy",
+    "deploy:worker-only": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}

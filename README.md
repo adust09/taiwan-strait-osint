@@ -1,27 +1,83 @@
 <p align="center">
-  <img src="frontend/public/brand/sb-mark.webp" alt="ShadowBroker logo" width="120" />
-  <h1 align="center">S H A D O W B R O K E R</h1>
-  <p align="center"><strong>Global Threat Intercept — Real-Time Geospatial Intelligence Platform</strong></p>
+  <h1 align="center">S T R A I T W A T C H</h1>
+  <p align="center"><strong>Taiwan Strait Preparedness · Fork of ShadowBroker</strong></p>
+  <p align="center">For Taiwanese and Japanese users · 繁體中文 / 日本語 / English</p>
 </p>
 
 <p align="center">
-  <a href="https://shadowbroker.dev"><strong>Website</strong></a> |
-  <a href="https://shadowbroker.dev/map/"><strong>Live map</strong></a> |
-  <a href="https://discord.gg/hTWprYS6gC"><strong>Discord</strong></a> |
-  <a href="https://github.com/BigBodyCobain/Shadowbroker/discussions"><strong>Forum</strong></a>
+  <a href="docs/PREPAREDNESS.md"><strong>Preparedness docs</strong></a> |
+  <a href="https://github.com/BigBodyCobain/Shadowbroker"><strong>Upstream ShadowBroker</strong></a> |
+  <a href="LICENSE"><strong>AGPL-3.0</strong></a>
 </p>
 
-<p align="center">
-  <a href="https://shadowbroker.dev"><img src="https://img.shields.io/badge/website-shadowbroker.dev-00e5ff?style=for-the-badge&labelColor=555" alt="Website: shadowbroker.dev" /></a>
-  <a href="https://shadowbroker.dev/map/"><img src="https://img.shields.io/badge/live_map-look--only_preview-2cf5a0?style=for-the-badge&labelColor=555" alt="Live map: look-only preview" /></a>
-  <a href="https://discord.gg/hTWprYS6gC"><img src="https://img.shields.io/badge/discord-join_the_server-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=555" alt="Discord: join the server" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-d22128?style=for-the-badge&labelColor=555" alt="License: AGPL-3.0" /></a>
-  <a href="https://github.com/BigBodyCobain/Shadowbroker/stargazers"><img src="https://img.shields.io/github/stars/BigBodyCobain/Shadowbroker?style=for-the-badge&logo=github&label=stars&labelColor=555&color=f5c518" alt="GitHub stars" /></a>
-</p>
+---
 
-<p align="center">
-  <a href="https://news.ycombinator.com/item?id=47300102"><img src="https://img.shields.io/badge/hacker_news-%231_show_hn_of_the_week-ff6600?style=for-the-badge&logo=ycombinator&logoColor=white&labelColor=555" alt="Hacker News: #1 Show HN of the Week" /></a>
-</p>
+## What this fork adds
+
+This repository is a fork of ShadowBroker focused on **Taiwan Strait
+contingency preparedness** for Taiwanese and Japanese users. It keeps the
+original ShadowBroker OSINT surface under **Analyst mode** and adds a
+read-only **Civilian mode** as the default experience.
+
+- **Civilian mode (default)**: shelter search and map layers for Taiwan
+  air-defence shelters (80,737 records) and Japan's designated emergency
+  evacuation sites (115,984) / designated shelters (83,450); official NCDR
+  and JMA alerts; emergency contacts for four audiences (Taiwanese/Japanese,
+  in Taiwan/in Japan); checklists and official links. UI in **繁體中文 /
+  日本語 / English**.
+- **Analyst mode**: the full original ShadowBroker dashboard and tools. Enter
+  it from the top-right mode switch with the deployment admin key. Nothing
+  from the original feature set is deleted.
+- **Details**: [`docs/PREPAREDNESS.md`](docs/PREPAREDNESS.md) covers sources,
+  licences, disclaimers, API endpoints and data regeneration.
+
+> Not an official government service. Japanese designated shelters are not
+> nationality-specific; opening and acceptance are not guaranteed. Follow
+> local authorities in an emergency.
+
+### Public Cloudflare deployment
+
+The public civilian site is live at:
+
+**https://straitwatch.shoukitsuda.workers.dev**
+
+It runs on Cloudflare Workers Static Assets (free plan): the Next.js app is
+statically exported in civilian-only mode and the shelter snapshots are shipped
+as static assets under `/data/preparedness`. Only live official alerts call a
+small Worker endpoint. Analyst mode and the FastAPI backend stay in the
+self-hosted deployment below. See [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md).
+
+```bash
+cd cloudflare
+npm install
+npx wrangler login       # once
+npm run deploy           # builds export + static data and deploys
+```
+
+### Run this fork locally
+
+```bash
+# Backend (from repo root; creates .venv)
+uv sync --frozen
+cd backend && ../.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm ci
+BACKEND_URL=http://127.0.0.1:8000 ADMIN_KEY=<your-admin-key> npm run dev
+```
+
+Or build Docker images from this fork instead of pulling upstream images:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
+
+Do not use `docker compose pull` for this fork until fork images are published;
+the default compose file points at the upstream GHCR images.
 
 ---
 

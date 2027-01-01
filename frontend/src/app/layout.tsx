@@ -33,8 +33,8 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'ShadowBroker',
-  description: 'Global Threat Intercept — Real-Time Geospatial Intelligence Platform',
+  title: 'StraitWatch — Taiwan Strait Preparedness',
+  description: 'Taiwan Strait preparedness and OSINT: shelters, official alerts, emergency contacts, and analyst mode.',
 };
 
 // The dashboard is a live local runtime, not a static landing page. If Next

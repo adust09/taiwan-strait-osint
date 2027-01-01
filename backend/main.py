@@ -402,6 +402,7 @@ mesh_dm_router = _load_optional_router("routers.mesh_dm")
 mesh_public_router = _load_optional_router("routers.mesh_public")
 wormhole_router = _load_optional_router("routers.wormhole")
 infonet_router = _load_optional_router("routers.infonet")
+preparedness_router = _load_optional_router("routers.preparedness")
 
 if _MESH_ONLY:
     # Empty routers keep include_router() call sites unchanged without loading OSINT.
@@ -4128,6 +4129,7 @@ async def apply_no_store_to_sensitive_paths(request: Request, call_next):
 # Register routers
 # ---------------------------------------------------------------------------
 app.include_router(health_router)
+app.include_router(preparedness_router)
 app.include_router(osm_tiles_router)
 app.include_router(cctv_router)
 app.include_router(broadcast_router)

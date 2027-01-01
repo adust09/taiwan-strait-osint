@@ -267,7 +267,8 @@ function ensureLayerBackendSync(): void {
   if (
     typeof window === 'undefined' ||
     typeof fetch !== 'function' ||
-    process.env.NODE_ENV === 'test'
+    process.env.NODE_ENV === 'test' ||
+    process.env.NEXT_PUBLIC_CIVILIAN_ONLY === '1'
   ) {
     return;
   }

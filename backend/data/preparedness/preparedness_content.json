@@ -1,0 +1,888 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-31",
+  "languages": [
+    "zh-TW",
+    "ja",
+    "en"
+  ],
+  "disclaimer": {
+    "zh-TW": "本ツールは政府機関の公式サービスではありません。避難所・警報・連絡先は一次情報を確認し、緊急時は必ず行政の指示に従ってください。",
+    "ja": "本ツールは政府機関の公式サービスではありません。避難所・警報・連絡先は一次情報を確認し、緊急時は必ず行政の指示に従ってください。",
+    "en": "This is not an official government service. Verify shelters, alerts and contacts with primary sources and always follow local authorities in an emergency."
+  },
+  "audiences": [
+    {
+      "id": "tw_in_tw",
+      "label": {
+        "zh-TW": "台湾にいる（台湾人）",
+        "ja": "台湾在住（台湾人）",
+        "en": "Taiwanese in Taiwan"
+      }
+    },
+    {
+      "id": "tw_in_jp",
+      "label": {
+        "zh-TW": "日本にいる（台湾人）",
+        "ja": "在日（台湾人）",
+        "en": "Taiwanese in Japan"
+      }
+    },
+    {
+      "id": "jp_in_tw",
+      "label": {
+        "zh-TW": "台湾にいる（日本人）",
+        "ja": "台湾在住（日本人）",
+        "en": "Japanese in Taiwan"
+      }
+    },
+    {
+      "id": "jp_in_jp",
+      "label": {
+        "zh-TW": "日本にいる（日本人）",
+        "ja": "日本在住（日本人）",
+        "en": "Japanese in Japan"
+      }
+    }
+  ],
+  "emergency_numbers": [
+    {
+      "id": "jp_110",
+      "country": "JP",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "日本・警察",
+        "ja": "警察",
+        "en": "Japan — Police"
+      },
+      "number": "110",
+      "note": {
+        "zh-TW": "事件・事故・犯罪。",
+        "ja": "事件・事故・犯罪。",
+        "en": "Crime, accidents, emergencies."
+      },
+      "source": {
+        "url": "https://www.npa.go.jp/"
+      }
+    },
+    {
+      "id": "jp_119",
+      "country": "JP",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "日本・消防・救急",
+        "ja": "消防・救急",
+        "en": "Japan — Fire / Ambulance"
+      },
+      "number": "119",
+      "note": {
+        "zh-TW": "火災・救急・救助。",
+        "ja": "火災・救急・救助。",
+        "en": "Fire, ambulance, rescue."
+      },
+      "source": {
+        "url": "https://www.fdma.go.jp/"
+      }
+    },
+    {
+      "id": "jp_118",
+      "country": "JP",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "日本・海上保安庁",
+        "ja": "海上保安庁",
+        "en": "Japan — Coast Guard"
+      },
+      "number": "118",
+      "note": {
+        "zh-TW": "海難・海上事故。",
+        "ja": "海難・海上事故。",
+        "en": "Maritime accidents and distress."
+      },
+      "source": {
+        "url": "https://www.kaiho.mlit.go.jp/"
+      }
+    },
+    {
+      "id": "tw_110",
+      "country": "TW",
+      "audiences": [
+        "tw_in_tw",
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "台湾・警察",
+        "ja": "台湾・警察",
+        "en": "Taiwan — Police"
+      },
+      "number": "110",
+      "note": {
+        "zh-TW": "事件・事故・犯罪。",
+        "ja": "事件・事故・犯罪。",
+        "en": "Crime, accidents, emergencies."
+      },
+      "source": {
+        "url": "https://www.npa.gov.tw/"
+      }
+    },
+    {
+      "id": "tw_119",
+      "country": "TW",
+      "audiences": [
+        "tw_in_tw",
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "台湾・消防・救急",
+        "ja": "台湾・消防・救急",
+        "en": "Taiwan — Fire / Ambulance"
+      },
+      "number": "119",
+      "note": {
+        "zh-TW": "火災・救急・救助。",
+        "ja": "火災・救急・救助。",
+        "en": "Fire, ambulance, rescue."
+      },
+      "source": {
+        "url": "https://www.nfa.gov.tw/"
+      }
+    },
+    {
+      "id": "tw_1991",
+      "country": "TW",
+      "audiences": [
+        "tw_in_tw",
+        "jp_in_tw",
+        "tw_in_jp"
+      ],
+      "label": {
+        "zh-TW": "台湾・1991 報平安留言平台",
+        "ja": "台湾・1991 安否確認メッセージ",
+        "en": "Taiwan — 1991 Safety Message Board"
+      },
+      "number": "1991",
+      "note": {
+        "zh-TW": "重大災害時のみ開設。救急・救助用ではありません。家族と事前に「約定電話番号」を決めておく必要があります。台湾国外から直接ダイヤルはできませんが、Web版は海外からも閲覧できます。",
+        "ja": "重大災害時のみ開設。救急・救助用ではありません。家族と事前に「約定電話番号」を決めておく必要があります。台湾国外から直接ダイヤルはできませんが、Web版は海外からも閲覧できます。",
+        "en": "Opened only during major disasters. Not for rescue. Agree on a designated phone number with family in advance. Dialing 1991 from outside Taiwan is not supported; the web board is reachable overseas."
+      },
+      "source": {
+        "url": "https://www.1991.tw/"
+      }
+    },
+    {
+      "id": "tw_1990",
+      "country": "TW",
+      "audiences": [
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "台湾・外国人生活相談ホットライン 1990",
+        "ja": "台湾・外国人生活相談ホットライン 1990",
+        "en": "Taiwan — Foreigner Hotline 1990"
+      },
+      "number": "1990",
+      "note": {
+        "zh-TW": "台湾在住の外国人向け生活相談（24時間・日本語/英語）。緊急時は110/119へ。",
+        "ja": "台湾在住の外国人向け生活相談（24時間・日本語/英語）。緊急時は110/119へ。",
+        "en": "Daily-life consultation for foreign residents (24h, Japanese/English). Call 110/119 in an emergency."
+      },
+      "source": {
+        "url": "https://www.immigration.gov.tw/"
+      }
+    },
+    {
+      "id": "jp_171",
+      "country": "JP",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "日本・災害用伝言ダイヤル 171",
+        "ja": "災害用伝言ダイヤル 171",
+        "en": "Japan — Disaster Message Dial 171"
+      },
+      "number": "171",
+      "note": {
+        "zh-TW": "大規模災害時にNTTが提供。音声案内は日本語。海外からはWeb171を利用。",
+        "ja": "大規模災害時にNTTが提供。音声案内は日本語。海外からはWeb171を利用。",
+        "en": "Provided by NTT during major disasters. Voice prompts are in Japanese; use Web171 from overseas."
+      },
+      "source": {
+        "url": "https://www.ntt-east.co.jp/saigai/voice171/"
+      }
+    }
+  ],
+  "contacts": [
+    {
+      "id": "jtes_taipei",
+      "name": {
+        "zh-TW": "日本台湾交流協会 台北事務所",
+        "ja": "日本台湾交流協会 台北事務所",
+        "en": "Japan–Taiwan Exchange Association, Taipei Office"
+      },
+      "phone": "02-2713-8000",
+      "emergency_note": {
+        "zh-TW": "平日9:00–17:30以外・土日祝日は緊急電話代行サービスが24時間対応（ガイダンスに従う）。",
+        "ja": "平日9:00–17:30以外・土日祝日は緊急電話代行サービスが24時間対応（ガイダンスに従う）。",
+        "en": "Outside office hours, weekends and holidays: 24h emergency call service via the recorded guidance."
+      },
+      "address": {
+        "zh-TW": "台北市松山區慶城街28號 通泰商業大樓",
+        "ja": "台北市松山區慶城街28號 通泰商業大樓",
+        "en": "No. 28, Qingcheng St., Songshan Dist., Taipei"
+      },
+      "audiences": [
+        "jp_in_tw"
+      ],
+      "url": "https://www.koryu.or.jp/safety/contact/taipei/",
+      "source_url": "https://www.koryu.or.jp/safety/safety/"
+    },
+    {
+      "id": "jtes_kaohsiung",
+      "name": {
+        "zh-TW": "日本台湾交流協会 高雄事務所",
+        "ja": "日本台湾交流協会 高雄事務所",
+        "en": "Japan–Taiwan Exchange Association, Kaohsiung Office"
+      },
+      "phone": "07-771-4008",
+      "emergency_note": {
+        "zh-TW": "平日9:00–17:30以外・土日祝日は緊急電話代行サービスが24時間対応（ガイダンスに従う）。",
+        "ja": "平日9:00–17:30以外・土日祝日は緊急電話代行サービスが24時間対応（ガイダンスに従う）。",
+        "en": "Outside office hours, weekends and holidays: 24h emergency call service via recorded guidance."
+      },
+      "address": {
+        "zh-TW": "高雄市苓雅區和平一路87號 南和和平大樓9樓",
+        "ja": "高雄市苓雅區和平一路87號 南和和平大樓9樓",
+        "en": "9F, Nanhe Heping Bldg., 87 Heping 1st Rd., Lingya Dist., Kaohsiung"
+      },
+      "audiences": [
+        "jp_in_tw"
+      ],
+      "url": "https://www.koryu.or.jp/safety/contact/kaohsiung/",
+      "source_url": "https://www.koryu.or.jp/safety/safety/"
+    },
+    {
+      "id": "mofa_japan",
+      "name": {
+        "zh-TW": "台湾外交部 旅外國人急難救助（日本から）",
+        "ja": "台湾外交部 旅外邦人緊急救助（日本から）",
+        "en": "Taiwan MOFA Overseas Emergency Assistance (from Japan)"
+      },
+      "phone": "+886-800-085-095",
+      "alt_phone": "001-010-800-0885-0885 (KDDI) / 0061-010-800-0885-0885 (SoftBank)",
+      "emergency_note": {
+        "zh-TW": "日本からは国際電話（通話料自己負担）。日本国内の固定・携帯から無料の全球免付費専線も利用可（公衆電話不可）。台湾国内の家族は 0800-085-095。",
+        "ja": "日本からは国際電話（通話料自己負担）。日本国内の固定・携帯から無料の全球免付費専線も利用可（公衆電話不可）。台湾国内の家族は 0800-085-095。",
+        "en": "From Japan call the international number (toll applies), or the Japan toll-free UIFN from a local landline/mobile (not public phones). Family in Taiwan can dial 0800-085-095."
+      },
+      "audiences": [
+        "tw_in_jp",
+        "tw_in_tw"
+      ],
+      "url": "https://www.boca.gov.tw/cp-87-2121-7a5da-1.html",
+      "source_url": "https://www.boca.gov.tw/cp-87-2121-7a5da-1.html"
+    },
+    {
+      "id": "taipei_tokyo",
+      "name": {
+        "zh-TW": "台北駐日経済文化代表処",
+        "ja": "台北駐日経済文化代表処",
+        "en": "Taipei Economic and Cultural Representative Office in Japan"
+      },
+      "phone": "03-3280-7811",
+      "emergency_phone": "080-1009-7179 / 080-1009-7436",
+      "address": {
+        "zh-TW": "東京都港区白金台5-20-2",
+        "ja": "東京都港区白金台5-20-2",
+        "en": "5-20-2 Shirokanedai, Minato-ku, Tokyo"
+      },
+      "audiences": [
+        "tw_in_jp"
+      ],
+      "url": "https://www.roc-taiwan.org/jp/",
+      "source_url": "https://www.mofa.gov.tw/"
+    },
+    {
+      "id": "taipei_osaka",
+      "name": {
+        "zh-TW": "台北駐大阪経済文化辦事處",
+        "ja": "台北駐大阪経済文化辦事處",
+        "en": "Taipei Economic and Cultural Office in Osaka"
+      },
+      "phone": "06-6227-8623",
+      "emergency_phone": "090-8794-4568",
+      "address": {
+        "zh-TW": "大阪市北区中之島2-3-18 中之島フェスティバルタワー17・19階",
+        "ja": "大阪市北区中之島2-3-18 中之島フェスティバルタワー17・19階",
+        "en": "Nakanoshima Festival Tower 17F/19F, 2-3-18 Nakanoshima, Kita-ku, Osaka"
+      },
+      "audiences": [
+        "tw_in_jp"
+      ],
+      "url": "https://www.taiwanembassy.org/jposa/",
+      "source_url": "https://www.mofa.gov.tw/"
+    },
+    {
+      "id": "taipei_yokohama",
+      "name": {
+        "zh-TW": "台北駐日経済文化代表処 横浜分処",
+        "ja": "台北駐日経済文化代表処 横浜分処",
+        "en": "Taipei Economic and Cultural Representative Office in Japan, Yokohama Branch"
+      },
+      "phone": "045-641-7736",
+      "emergency_phone": "090-3211-7576",
+      "address": {
+        "zh-TW": "横浜市中区日本大通り60 朝日生命ビル2階",
+        "ja": "横浜市中区日本大通り60 朝日生命ビル2階",
+        "en": "2F Asahi Seimei Bldg., 60 Nihon-odori, Naka-ku, Yokohama"
+      },
+      "audiences": [
+        "tw_in_jp"
+      ],
+      "url": "https://www.roc-taiwan.org/jpyok/index.html",
+      "source_url": "https://www.mofa.gov.tw/"
+    },
+    {
+      "id": "taipei_sapporo",
+      "name": {
+        "zh-TW": "台北駐日経済文化代表処 札幌分処",
+        "ja": "台北駐日経済文化代表処 札幌分処",
+        "en": "Taipei Economic and Cultural Representative Office in Japan, Sapporo Branch"
+      },
+      "phone": "011-222-2930",
+      "emergency_phone": "080-1460-2568",
+      "address": {
+        "zh-TW": "札幌市中央区北4条西4-1 伊藤ビル5階",
+        "ja": "札幌市中央区北4条西4-1 伊藤ビル5階",
+        "en": "5F Ito Bldg., Kita 4-jo Nishi 4-1, Chuo-ku, Sapporo"
+      },
+      "audiences": [
+        "tw_in_jp"
+      ],
+      "url": "https://www.roc-taiwan.org/jpokd/",
+      "source_url": "https://www.mofa.gov.tw/"
+    },
+    {
+      "id": "taipei_fukuoka",
+      "name": {
+        "zh-TW": "台北駐大阪経済文化辦事處 福岡分處",
+        "ja": "台北駐大阪経済文化辦事處 福岡分處",
+        "en": "Taipei Economic and Cultural Office in Osaka, Fukuoka Branch"
+      },
+      "phone": "092-734-2810",
+      "emergency_phone": "090-1922-9740",
+      "address": {
+        "zh-TW": "福岡市中央区桜坂3-12-42",
+        "ja": "福岡市中央区桜坂3-12-42",
+        "en": "3-12-42 Sakurazaka, Chuo-ku, Fukuoka"
+      },
+      "audiences": [
+        "tw_in_jp"
+      ],
+      "url": "https://www.roc-taiwan.org/jpfuk/index.html",
+      "source_url": "https://www.mofa.gov.tw/"
+    },
+    {
+      "id": "jnto_hotline",
+      "name": {
+        "zh-TW": "Japan Visitor Hotline（JNTO）",
+        "ja": "Japan Visitor Hotline（JNTO）",
+        "en": "Japan Visitor Hotline (JNTO)"
+      },
+      "phone": "050-3816-2787",
+      "emergency_note": {
+        "zh-TW": "24時間・英語/中国語/韓国語/日本語。海外からは +81-50-3816-2787。",
+        "ja": "24時間・英語/中国語/韓国語/日本語。海外からは +81-50-3816-2787。",
+        "en": "24h in English, Chinese, Korean and Japanese. From overseas: +81-50-3816-2787."
+      },
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "url": "https://www.jnto.go.jp/emergency/jpn/",
+      "source_url": "https://www.jnto.go.jp/"
+    },
+    {
+      "id": "jma_safety_tips",
+      "name": {
+        "zh-TW": "Safety tips（訪日外国人向け防災アプリ）",
+        "ja": "Safety tips（訪日外国人向け防災アプリ）",
+        "en": "Safety tips (disaster app for international visitors)"
+      },
+      "phone": "",
+      "emergency_note": {
+        "zh-TW": "緊急地震速報・津波警報・国民保護情報などを15言語（繁体字中国語・日本語を含む）で通知。",
+        "ja": "緊急地震速報・津波警報・国民保護情報などを15言語（繁体字中国語・日本語を含む）で通知。",
+        "en": "Earthquake early warnings, tsunami warnings and national protection alerts in 15 languages including Traditional Chinese and Japanese."
+      },
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "url": "https://www.jnto.go.jp/safety-tips/",
+      "source_url": "https://www.jnto.go.jp/safety-tips/"
+    }
+  ],
+  "official_links": [
+    {
+      "id": "tw_ncdr",
+      "audiences": [
+        "tw_in_tw",
+        "tw_in_jp",
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "NCDR 民生示警公開資料平台",
+        "ja": "NCDR 民生示警公開資料平台",
+        "en": "NCDR Public Alert Platform (Taiwan)"
+      },
+      "url": "https://alerts.ncdr.nat.gov.tw/",
+      "description": {
+        "zh-TW": "台湾の地震・台風・海嘯・停電・断水・通信障害・防空・疏散避難などの公式示警。",
+        "ja": "台湾の地震・台風・海嘯・停電・断水・通信障害・防空・疏散避難などの公式示警。",
+        "en": "Official Taiwan alerts: earthquakes, typhoons, tsunami, power/water/telecom outages, air defence, evacuation and more."
+      }
+    },
+    {
+      "id": "tw_npa_shelters",
+      "audiences": [
+        "tw_in_tw",
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "内政部警政署 防空避難専区",
+        "ja": "内政部警政署 防空避難専区",
+        "en": "Taiwan National Police Agency — Air Defence Shelters"
+      },
+      "url": "https://adr.npa.gov.tw/adr-web/ShelterInfo.html",
+      "description": {
+        "zh-TW": "全国の防空避難施設マップ。平時は私有施設に無断で立ち入らないでください。",
+        "ja": "全国の防空避難施設マップ。平時は私有施設に無断で立ち入らないでください。",
+        "en": "Nationwide air-defence shelter map. Do not enter private facilities without permission during normal times."
+      }
+    },
+    {
+      "id": "tw_mnd",
+      "audiences": [
+        "tw_in_tw",
+        "tw_in_jp",
+        "jp_in_tw",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "台湾国防部",
+        "ja": "台湾国防部",
+        "en": "Taiwan Ministry of National Defense"
+      },
+      "url": "https://www.mnd.gov.tw/",
+      "description": {
+        "zh-TW": "台湾周辺の軍事的動向などの公式発表。",
+        "ja": "台湾周辺の軍事的動向などの公式発表。",
+        "en": "Official statements including military activity around Taiwan."
+      }
+    },
+    {
+      "id": "tw_cwa",
+      "audiences": [
+        "tw_in_tw",
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "台湾 中央気象署",
+        "ja": "台湾 中央気象署",
+        "en": "Taiwan Central Weather Administration"
+      },
+      "url": "https://www.cwa.gov.tw/",
+      "description": {
+        "zh-TW": "地震・台風・津波・気象警報。",
+        "ja": "地震・台風・津波・気象警報。",
+        "en": "Earthquakes, typhoons, tsunami and weather warnings."
+      }
+    },
+    {
+      "id": "tw_boca",
+      "audiences": [
+        "tw_in_tw",
+        "tw_in_jp"
+      ],
+      "label": {
+        "zh-TW": "台湾外交部領事事務局 旅外國人急難救助",
+        "ja": "台湾外交部領事事務局 旅外邦人緊急救助",
+        "en": "Taiwan MOFA Bureau of Consular Affairs — Overseas Emergency Assistance"
+      },
+      "url": "https://www.boca.gov.tw/cp-87-2121-7a5da-1.html",
+      "description": {
+        "zh-TW": "海外での急難時の連絡先・出國登録。",
+        "ja": "海外での急難時の連絡先・出國登録。",
+        "en": "Emergency contacts abroad and travel registration."
+      }
+    },
+    {
+      "id": "tw_1991",
+      "audiences": [
+        "tw_in_tw",
+        "tw_in_jp",
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "1991 報平安留言平台",
+        "ja": "1991 安否確認メッセージ",
+        "en": "1991 Safety Message Board"
+      },
+      "url": "https://www.1991.tw/",
+      "description": {
+        "zh-TW": "重大災害時の安否確認（救助用ではありません）。",
+        "ja": "重大災害時の安否確認（救助用ではありません）。",
+        "en": "Family safety messages during major disasters (not for rescue)."
+      }
+    },
+    {
+      "id": "jma",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp",
+        "jp_in_tw",
+        "tw_in_tw"
+      ],
+      "label": {
+        "zh-TW": "日本 気象庁",
+        "ja": "気象庁",
+        "en": "Japan Meteorological Agency"
+      },
+      "url": "https://www.jma.go.jp/",
+      "description": {
+        "zh-TW": "地震・津波・台風・気象警報。",
+        "ja": "地震・津波・台風・気象警報。",
+        "en": "Earthquakes, tsunami, typhoons and weather warnings."
+      }
+    },
+    {
+      "id": "jp_cabinet",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "内閣府 国民保護",
+        "ja": "内閣府 国民保護",
+        "en": "Cabinet Secretariat — Civil Protection (Japan)"
+      },
+      "url": "https://www8.cao.go.jp/chosei/kokuminhogo/",
+      "description": {
+        "zh-TW": "Jアラート・国民保護情報の公式情報。",
+        "ja": "Jアラート・国民保護情報の公式情報。",
+        "en": "Official information on J-Alert and civil protection."
+      }
+    },
+    {
+      "id": "jp_gsi",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "国土地理院 指定緊急避難場所・指定避難所",
+        "ja": "国土地理院 指定緊急避難場所・指定避難所",
+        "en": "GSI — Designated Evacuation Sites and Shelters (Japan)"
+      },
+      "url": "https://www.gsi.go.jp/bousaichiri/hinanbasho.html",
+      "description": {
+        "zh-TW": "日本の指定緊急避難場所・指定避難所データ。開設状況は自治体発表を確認。",
+        "ja": "日本の指定緊急避難場所・指定避難所データ。開設状況は自治体発表を確認。",
+        "en": "Japan's designated emergency evacuation sites and shelters. Check municipal announcements for opening status."
+      }
+    },
+    {
+      "id": "jnto_safety",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "Safety tips（JNTO）",
+        "ja": "Safety tips（JNTO）",
+        "en": "Safety tips (JNTO)"
+      },
+      "url": "https://www.jnto.go.jp/safety-tips/",
+      "description": {
+        "zh-TW": "訪日外国人向け防災情報アプリ（15言語）。",
+        "ja": "訪日外国人向け防災情報アプリ（15言語）。",
+        "en": "Disaster information app for international visitors (15 languages)."
+      }
+    },
+    {
+      "id": "koryu",
+      "audiences": [
+        "jp_in_tw",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "日本台湾交流協会 安全情報",
+        "ja": "日本台湾交流協会 安全情報",
+        "en": "Japan–Taiwan Exchange Association — Safety Information"
+      },
+      "url": "https://www.koryu.or.jp/safety/safety/",
+      "description": {
+        "zh-TW": "台湾在留邦人向けの安全情報・緊急連絡先。",
+        "ja": "台湾在留邦人向けの安全情報・緊急連絡先。",
+        "en": "Safety information and emergency contacts for Japanese nationals in Taiwan."
+      }
+    },
+    {
+      "id": "mofa_zairyu",
+      "audiences": [
+        "jp_in_tw",
+        "jp_in_jp"
+      ],
+      "label": {
+        "zh-TW": "外務省 在留届・たびレグ",
+        "ja": "外務省 在留届・たびレグ",
+        "en": "Japan MOFA — Residence / Travel Registration"
+      },
+      "url": "https://www.ezairyu.mofa.go.jp/RRnet/index.html",
+      "description": {
+        "zh-TW": "台湾に3か月以上滞在する場合は在留届、短期渡航はたびレグ。",
+        "ja": "台湾に3か月以上滞在する場合は在留届、短期渡航はたびレグ。",
+        "en": "Register your residence for stays of 3+ months in Taiwan, or use tabi-reg for short trips."
+      }
+    },
+    {
+      "id": "roc_jp",
+      "audiences": [
+        "tw_in_jp"
+      ],
+      "label": {
+        "zh-TW": "台北駐日経済文化代表処",
+        "ja": "台北駐日経済文化代表処",
+        "en": "Taipei Economic and Cultural Representative Office in Japan"
+      },
+      "url": "https://www.roc-taiwan.org/jp/",
+      "description": {
+        "zh-TW": "在日台湾人の領事・急難救助の窓口。",
+        "ja": "在日台湾人の領事・急難救助の窓口。",
+        "en": "Consular and emergency assistance for Taiwanese nationals in Japan."
+      }
+    },
+    {
+      "id": "jp_mod",
+      "audiences": [
+        "tw_in_jp",
+        "jp_in_jp",
+        "tw_in_tw",
+        "jp_in_tw"
+      ],
+      "label": {
+        "zh-TW": "防衛省 統合幕僚監部",
+        "ja": "防衛省 統合幕僚監部",
+        "en": "Japan Ministry of Defense — Joint Staff"
+      },
+      "url": "https://www.mod.go.jp/js/",
+      "description": {
+        "zh-TW": "日本周辺の軍事的動向などの公式発表。",
+        "ja": "日本周辺の軍事的動向などの公式発表。",
+        "en": "Official statements on military activity around Japan."
+      }
+    }
+  ],
+  "checklists": [
+    {
+      "id": "common",
+      "title": {
+        "zh-TW": "まず備えること",
+        "ja": "まず備えること",
+        "en": "Prepare first"
+      },
+      "items": [
+        {
+          "text": {
+            "zh-TW": "避難所と行き方を確認し、オフラインでも見られるようにスクリーンショットを保存する。",
+            "ja": "避難所と行き方を確認し、オフラインでも見られるようにスクリーンショットを保存する。",
+            "en": "Check your nearest shelter and route, and save an offline screenshot."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "家族と集合場所・連絡方法を決め、1991（台湾）または171/web171（日本）の使い方を確認する。",
+            "ja": "家族と集合場所・連絡方法を決め、1991（台湾）または171/web171（日本）の使い方を確認する。",
+            "en": "Agree on a family meeting point and contact plan; learn 1991 (Taiwan) or 171/Web171 (Japan)."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "パスポート・在留カード・ビザ・保険証のコピー、現金、常備薬、水、モバイルバッテリーを用意する。",
+            "ja": "パスポート・在留カード・ビザ・保険証のコピー、現金、常備薬、水、モバイルバッテリーを用意する。",
+            "en": "Keep copies of passports, residence cards/visas and insurance, plus cash, medication, water and a power bank."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "公式警報の受け取り方法を確認する（台湾の災防告警、日本のJアラート/Safety tips）。",
+            "ja": "公式警報の受け取り方法を確認する（台湾の災防告警、日本のJアラート/Safety tips）。",
+            "en": "Confirm how you receive official alerts (Taiwan cell broadcast; Japan J-Alert / Safety tips)."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "未確認のSNS情報を広めず、行政・気象機関・交流協会などの一次情報を確認する。",
+            "ja": "未確認のSNS情報を広めず、行政・気象機関・交流協会などの一次情報を確認する。",
+            "en": "Do not amplify unverified social posts; check primary sources such as authorities, weather agencies and representative offices."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tw",
+      "title": {
+        "zh-TW": "台湾で備えること",
+        "ja": "台湾で備えること",
+        "en": "In Taiwan"
+      },
+      "items": [
+        {
+          "text": {
+            "zh-TW": "防空避難施設は普段は無断で入らない。演習や国防部の命令があるときだけ開設される。",
+            "ja": "防空避難施設は普段は無断で入らない。演習や国防部の命令があるときだけ開設される。",
+            "en": "Do not enter air-defence shelters without permission in normal times; they open only during drills or when ordered by the Ministry of National Defense."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "近所の防空避難標誌牌と、最寄りの避難所を事前に確認する。",
+            "ja": "近所の防空避難標誌牌と、最寄りの避難所を事前に確認する。",
+            "en": "Locate nearby air-defence signs and your nearest shelter in advance."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "停電・断水・通信障害に備え、水・食料・照明・ラジオを備蓄する。",
+            "ja": "停電・断水・通信障害に備え、水・食料・照明・ラジオを備蓄する。",
+            "en": "Store water, food, lighting and a radio for power, water and telecom outages."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "日本人は日本台湾交流協会への在留届、短期滞在はたびレグを登録する。",
+            "ja": "日本人は日本台湾交流協会への在留届、短期滞在はたびレグを登録する。",
+            "en": "Japanese nationals: submit a residence notice to the Japan–Taiwan Exchange Association, or register a short trip with tabi-reg."
+          }
+        }
+      ]
+    },
+    {
+      "id": "jp",
+      "title": {
+        "zh-TW": "日本で備えること",
+        "ja": "日本で備えること",
+        "en": "In Japan"
+      },
+      "items": [
+        {
+          "text": {
+            "zh-TW": "「指定緊急避難場所」と「指定避難所」の違いを確認し、災害種別（地震・津波・洪水など）に合う場所を選ぶ。",
+            "ja": "「指定緊急避難場所」と「指定避難所」の違いを確認し、災害種別（地震・津波・洪水など）に合う場所を選ぶ。",
+            "en": "Understand the difference between a designated emergency evacuation site and a designated shelter, and choose one matching the hazard (earthquake, tsunami, flood, etc.)."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "避難所は国籍別ではない。開設状況・受入可否は自治体の発表を確認する。",
+            "ja": "避難所は国籍別ではない。開設状況・受入可否は自治体の発表を確認する。",
+            "en": "Shelters are not allocated by nationality. Check municipal announcements for opening and acceptance."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "在日台湾人は台北駐日各館処の緊急連絡先を、台湾人は1990/1991を確認する。",
+            "ja": "在日台湾人は台北駐日各館処の緊急連絡先を、台湾人は1990/1991を確認する。",
+            "en": "Taiwanese in Japan: save the emergency numbers of Taiwan's offices in Japan. Taiwanese in Taiwan: check 1990/1991."
+          }
+        },
+        {
+          "text": {
+            "zh-TW": "災害時はJ-Alert、気象庁、自治体の発表に従う。",
+            "ja": "災害時はJ-Alert、気象庁、自治体の発表に従う。",
+            "en": "In a disaster, follow J-Alert, JMA and municipal announcements."
+          }
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "taiwan",
+      "label": {
+        "zh-TW": "台湾",
+        "ja": "台湾",
+        "en": "Taiwan"
+      },
+      "center": [
+        121.0,
+        23.7
+      ],
+      "zoom": 6.3
+    },
+    {
+      "id": "taiwan_sakishima",
+      "label": {
+        "zh-TW": "台湾・先島",
+        "ja": "台湾・先島",
+        "en": "Taiwan & Sakishima"
+      },
+      "center": [
+        123.2,
+        25.3
+      ],
+      "zoom": 5.2
+    },
+    {
+      "id": "sakishima",
+      "label": {
+        "zh-TW": "沖縄・先島",
+        "ja": "沖縄・先島",
+        "en": "Okinawa & Sakishima"
+      },
+      "center": [
+        125.3,
+        25.0
+      ],
+      "zoom": 6.2
+    },
+    {
+      "id": "kyushu",
+      "label": {
+        "zh-TW": "九州・山口",
+        "ja": "九州・山口",
+        "en": "Kyushu & Yamaguchi"
+      },
+      "center": [
+        130.3,
+        32.3
+      ],
+      "zoom": 5.4
+    },
+    {
+      "id": "japan",
+      "label": {
+        "zh-TW": "日本全国",
+        "ja": "日本全国",
+        "en": "Japan"
+      },
+      "center": [
+        138.0,
+        36.0
+      ],
+      "zoom": 4.6
+    }
+  ]
+}

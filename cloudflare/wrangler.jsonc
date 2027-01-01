@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "straitwatch",
+  "account_id": "29b9aa8031009acda1162543a1eae706",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "../frontend/out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

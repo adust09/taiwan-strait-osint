@@ -1406,9 +1406,20 @@ export interface MapEffects {
   style?: string;
 }
 
+export type AppMode = 'civilian' | 'analyst';
+
+export interface PreparednessLayerState {
+  taiwan: boolean;
+  japanEmergency: boolean;
+  japanShelter: boolean;
+}
+
 export interface MaplibreViewerProps {
   data: DashboardData;
   activeLayers: ActiveLayers;
+  appMode?: AppMode;
+  preparednessLayers?: PreparednessLayerState;
+  initialView?: { longitude: number; latitude: number; zoom: number };
   activeStyle?: string;
   /** FLAT (Web Mercator, the default) or GLOBE (3D Earth). */
   projection?: 'FLAT' | 'GLOBE';

@@ -5,6 +5,9 @@ import dynamic from 'next/dynamic';
 import { motion } from '@/lib/motion';
 import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Target, Clock } from 'lucide-react';
 import WorldviewLeftPanel from '@/components/WorldviewLeftPanel';
+import PreparednessPanel from '@/components/preparedness/PreparednessPanel';
+import ModeSwitch from '@/components/preparedness/ModeSwitch';
+import AnalystModeModal from '@/components/preparedness/AnalystModeModal';
 
 import NewsFeed from '@/components/NewsFeed';
 import MarketsPanel from '@/components/MarketsPanel';
@@ -83,6 +86,15 @@ import { useTranslation } from '@/i18n';
 import { LocateBar } from './LocateBar';
 import { SentinelInfoModal } from './SentinelInfoModal';
 import SarAoiEditorModal from '@/components/SarAoiEditorModal';
+import { loadAppMode, saveAppMode, type AppMode } from '@/lib/appMode';
+import { CIVILIAN_ONLY_DEPLOYMENT } from '@/lib/deployment';
+import {
+  DEFAULT_PREPAREDNESS_LAYERS,
+  loadPreparednessLayers,
+  savePreparednessLayers,
+  type PrepNearResult,
+  type PreparednessLayerState,
+} from '@/lib/preparednessClient';
 
 // Use dynamic loads for Maplibre to avoid SSR window is not defined errors
 const MaplibreViewer = dynamic(() => import('@/components/MaplibreViewer'), { ssr: false });
@@ -96,6 +108,12 @@ const InfonetTerminal = dynamic(() => import('@/components/InfonetTerminal'), { 
 export default function Dashboard() {
   const viewBoundsRef = useRef<{ south: number; west: number; north: number; east: number } | null>(null);
   const { t } = useTranslation();
+  const [appMode, setAppMode] = useState<AppMode>('civilian');
+  const [appModeHydrated, setAppModeHydrated] = useState(false);
+  const [analystModalOpen, setAnalystModalOpen] = useState(false);
+  const [preparednessLayers, setPreparednessLayers] = useState<PreparednessLayerState>(
+    DEFAULT_PREPAREDNESS_LAYERS,
+  );
   // Start the critical map data request before panel/control-plane effects.
   // Non-map widgets can warm up after this; first paint needs flights, ships, and intel first.
   useDataPolling();
@@ -159,6 +177,20 @@ export default function Dashboard() {
   }, [marketStocks]);
 
   useEffect(() => {
+    setAppMode(CIVILIAN_ONLY_DEPLOYMENT ? 'civilian' : loadAppMode());
+    setPreparednessLayers(loadPreparednessLayers());
+    setAppModeHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (appModeHydrated) saveAppMode(appMode);
+  }, [appMode, appModeHydrated]);
+
+  useEffect(() => {
+    if (appModeHydrated) savePreparednessLayers(preparednessLayers);
+  }, [preparednessLayers, appModeHydrated]);
+
+  useEffect(() => {
     localStorage.setItem('sb_left_open', leftOpen.toString());
   }, [leftOpen]);
 
@@ -179,6 +211,7 @@ export default function Dashboard() {
   // Sentinel-info modal flow). Fire-and-forget — the cache stays false
   // until resolved so the UI fails safely.
   useEffect(() => {
+    if (CIVILIAN_ONLY_DEPLOYMENT) return;
     void checkBackendSentinelStatus();
   }, []);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -358,10 +391,10 @@ export default function Dashboard() {
       (bootSignals.news?.length || 0) > 0 ||
       bootSignals.threat_level,
   );
-  const [secondaryBootReady, setSecondaryBootReady] = useState(false);
+  const [secondaryBootReady, setSecondaryBootReady] = useState(CIVILIAN_ONLY_DEPLOYMENT);
 
   useEffect(() => {
-    if (secondaryBootReady) return;
+    if (secondaryBootReady || CIVILIAN_ONLY_DEPLOYMENT) return;
     const delay = criticalPaintReady ? 900 : 5500;
     const id = window.setTimeout(() => setSecondaryBootReady(true), delay);
     return () => window.clearTimeout(id);
@@ -411,7 +444,7 @@ export default function Dashboard() {
   const layersTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const initialLayerSyncRef = useRef(false);
   useEffect(() => {
-    if (!secondaryBootReady || !layerPrefsHydrated) return;
+    if (!secondaryBootReady || !layerPrefsHydrated || appMode !== 'analyst') return;
     const syncLayers = (triggerRefetch: boolean) =>
       fetch(`${API_BASE}/api/layers`, {
         method: 'POST',
@@ -439,13 +472,13 @@ export default function Dashboard() {
     return () => {
       if (layersTimerRef.current) clearTimeout(layersTimerRef.current);
     };
-  }, [activeLayers, secondaryBootReady, layerPrefsHydrated]);
+  }, [activeLayers, secondaryBootReady, layerPrefsHydrated, appMode]);
 
   // Poll for backend layer overrides so an agent can switch an overlay on
   // without the operator reloading. Overrides carry a TTL server-side, so a
   // missed poll self-corrects and a dropped backend just lets them lapse.
   useEffect(() => {
-    if (!secondaryBootReady) return;
+    if (!secondaryBootReady || appMode !== 'analyst') return;
     let cancelled = false;
     const pollOverrides = () =>
       fetch(`${API_BASE}/api/layers`)
@@ -460,7 +493,7 @@ export default function Dashboard() {
       cancelled = true;
       clearInterval(id);
     };
-  }, [secondaryBootReady]);
+  }, [secondaryBootReady, appMode]);
 
   // Left panel accordion state
   const [leftDataMinimized, setLeftDataMinimized] = useState(false);
@@ -629,9 +662,115 @@ export default function Dashboard() {
   // setFlyToLocation is in scope.  show_image is routed through
   // useAgentActions at the top of Dashboard.
   const operatorSession = useOperatorSession();
+
+  const handlePreparednessLayersChange = useCallback((next: PreparednessLayerState) => {
+    setPreparednessLayers(next);
+  }, []);
+
+  const handleSelectShelter = useCallback((shelter: PrepNearResult) => {
+    setSelectedEntity({
+      id: shelter.id,
+      type: 'shelter',
+      name: shelter.name,
+      extra: { ...shelter, type: 'shelter' },
+    });
+  }, []);
+
+  const requestAnalystMode = useCallback(() => {
+    if (CIVILIAN_ONLY_DEPLOYMENT) return;
+    if (operatorSession) {
+      setAppMode('analyst');
+    } else {
+      setAnalystModalOpen(true);
+    }
+  }, [operatorSession]);
+
+  const switchToCivilianMode = useCallback(() => {
+    setAppMode('civilian');
+    setFlyToLocation({ lat: 25.3, lng: 123.2, zoom: 5.2, ts: Date.now() });
+  }, []);
+
+  const handleAnalystUnlocked = useCallback(() => {
+    setAnalystModalOpen(false);
+    setAppMode('analyst');
+  }, []);
+
+  const civilianActiveLayers = useMemo<ActiveLayers>(() => ({
+    ...getDefaultActiveLayers(),
+    flights: false,
+    private: false,
+    jets: false,
+    military: false,
+    tracked: false,
+    satellites: false,
+    ships_military: false,
+    ships_cargo: false,
+    ships_civilian: false,
+    ships_passenger: false,
+    ships_tracked_yachts: false,
+    fishing_activity: false,
+    earthquakes: true,
+    cctv: false,
+    ukraine_frontline: false,
+    global_incidents: false,
+    day_night: true,
+    gps_jamming: false,
+    gibs_imagery: false,
+    highres_satellite: false,
+    kiwisdr: false,
+    psk_reporter: false,
+    satnogs: false,
+    tinygs: false,
+    scanners: false,
+    live_tv: false,
+    radio_stations: false,
+    firms: false,
+    internet_outages: false,
+    datacenters: false,
+    military_bases: false,
+    power_plants: false,
+    sigint_meshtastic: false,
+    sigint_aprs: false,
+    ukraine_alerts: false,
+    weather_alerts: false,
+    air_quality: false,
+    volcanoes: false,
+    sentinel_hub: false,
+    trains: false,
+    shodan_overlay: false,
+    viirs_nightlights: false,
+    correlations: false,
+    contradictions: false,
+    uap_sightings: false,
+    wastewater: false,
+    ai_intel: false,
+    crowdthreat: false,
+    sar: false,
+    road_corridor_trends: false,
+    malware_c2: false,
+    submarine_cables: false,
+    scm_suppliers: false,
+    cyber_threats: false,
+    telegram_osint: false,
+    gt_risk: false,
+  }), []);
+
+  const mapActiveLayers = appMode === 'civilian' ? civilianActiveLayers : firstPaintActiveLayers;
+  const taiwanInitialView = useMemo(
+    () => ({ longitude: 123.2, latitude: 25.3, zoom: 5.2 }),
+    [],
+  );
+
+  useEffect(() => {
+    if (!appModeHydrated) return;
+    if (appMode === 'civilian') {
+      setFlyToLocation({ lat: 25.3, lng: 123.2, zoom: 5.2, ts: Date.now() });
+    }
+  }, [appMode, appModeHydrated]);
+
   useAgentActions(handleMapRightClick, ({ lat, lng, zoom }) => {
     setFlyToLocation({ lat, lng, zoom, ts: Date.now() });
-  }, secondaryBootReady && operatorSession, (reference) => {
+  }, secondaryBootReady && operatorSession && appMode === 'analyst', (reference) => {
     const article = findNewsArticle(reference);
     if (article) setSelectedEntity({ id: article.id, type: 'news', name: article.title });
   });
@@ -684,9 +823,12 @@ export default function Dashboard() {
         {/* MAPLIBRE WEBGL OVERLAY */}
         <ErrorBoundary name="Map">
           <MaplibreViewer
-            activeLayers={firstPaintActiveLayers}
+            activeLayers={mapActiveLayers}
             activeStyle={activeStyle}
-            projection={mapProjection}
+            appMode={appMode}
+            preparednessLayers={preparednessLayers}
+            initialView={taiwanInitialView}
+            projection={appMode === 'civilian' ? 'FLAT' : mapProjection}
             activeFilters={activeFilters}
             effects={memoizedEffects}
             onEntityClick={setSelectedEntity}
@@ -741,15 +883,27 @@ export default function Dashboard() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/sb-mark-72.webp" alt="" width={40} height={33} className="sb-brand-mark" />
               <div className="flex flex-col">
-                <h1 className="sb-wordmark" aria-label="ShadowBroker">
-                  SHADOW<span className="sb-wordmark-accent">BROKER</span>
+                <h1 className="sb-wordmark" aria-label="StraitWatch">
+                  {appMode === 'civilian' ? t('brand.civilianWordmark') : t('brand.analystWordmark')}
+                  <span className="sb-wordmark-accent">
+                    {appMode === 'civilian' ? t('brand.civilianAccent') : t('brand.analystAccent')}
+                  </span>
                 </h1>
                 <span className="sb-wordmark-sub">
-                  {t('brand.subtitle')}
+                  {appMode === 'civilian' ? t('brand.civilianSubtitle') : t('brand.analystSubtitle')}
                 </span>
               </div>
             </motion.div>
 
+
+            {/* MODE SWITCH + LANGUAGE */}
+            <div className="absolute top-6 right-6 z-[205] hud-zone">
+              <ModeSwitch
+                mode={appMode}
+                onRequestAnalyst={requestAnalystMode}
+                onSwitchCivilian={switchToCivilianMode}
+              />
+            </div>
 
             {/* SYSTEM METRICS TOP RIGHT — removed, label moved into TimelineScrubber */}
 
@@ -763,43 +917,52 @@ export default function Dashboard() {
               {/* 1. DATA LAYERS (Top) */}
               <div className="contents" style={{ direction: 'ltr' }}>
                 {secondaryBootReady ? (
-                  <ErrorBoundary name="WorldviewLeftPanel">
-                    <WorldviewLeftPanel
-                      activeLayers={firstPaintActiveLayers}
-                      setActiveLayers={setActiveLayers}
-                      onResetLayers={resetActiveLayers}
-                      shodanResultCount={shodanResults.length}
-                      onSettingsClick={() => setSettingsOpen(true)}
-                      onLegendClick={() => setLegendOpen(true)}
-                      mapStyle={activeStyle}
-                      onMapStyleChange={(style) => {
-                        setActiveStyle(style);
-                        setActiveLayers((l) => ({ ...l, highres_satellite: style === 'SATELLITE' }));
-                      }}
-                      mapProjection={mapProjection}
-                      onMapProjectionChange={setMapProjection}
-                      onOpenSarAoiEditor={() => setSarAoiEditorOpen(true)}
-                      gibsDate={gibsDate}
-                      setGibsDate={setGibsDate}
-                      gibsOpacity={gibsOpacity}
-                      setGibsOpacity={setGibsOpacity}
-                      sentinelDate={sentinelDate}
-                      setSentinelDate={setSentinelDate}
-                      sentinelOpacity={sentinelOpacity}
-                      setSentinelOpacity={setSentinelOpacity}
-                      sentinelPreset={sentinelPreset}
-                      setSentinelPreset={setSentinelPreset}
-                      onEntityClick={setSelectedEntity}
+                  appMode === 'civilian' ? (
+                    <PreparednessPanel
+                      layers={preparednessLayers}
+                      onLayersChange={handlePreparednessLayersChange}
                       onFlyTo={handleFlyTo}
-                      trackedSdr={trackedSdr}
-                      setTrackedSdr={setTrackedSdr}
-                      trackedScanner={trackedScanner}
-                      setTrackedScanner={setTrackedScanner}
-                      isMinimized={leftDataMinimized}
-                      onMinimizedChange={setLeftDataMinimized}
-                      viewBoundsRef={viewBoundsRef}
+                      onSelectShelter={handleSelectShelter}
                     />
-                  </ErrorBoundary>
+                  ) : (
+                    <ErrorBoundary name="WorldviewLeftPanel">
+                      <WorldviewLeftPanel
+                        activeLayers={firstPaintActiveLayers}
+                        setActiveLayers={setActiveLayers}
+                        onResetLayers={resetActiveLayers}
+                        shodanResultCount={shodanResults.length}
+                        onSettingsClick={() => setSettingsOpen(true)}
+                        onLegendClick={() => setLegendOpen(true)}
+                        mapStyle={activeStyle}
+                        onMapStyleChange={(style) => {
+                          setActiveStyle(style);
+                          setActiveLayers((l) => ({ ...l, highres_satellite: style === 'SATELLITE' }));
+                        }}
+                        mapProjection={mapProjection}
+                        onMapProjectionChange={setMapProjection}
+                        onOpenSarAoiEditor={() => setSarAoiEditorOpen(true)}
+                        gibsDate={gibsDate}
+                        setGibsDate={setGibsDate}
+                        gibsOpacity={gibsOpacity}
+                        setGibsOpacity={setGibsOpacity}
+                        sentinelDate={sentinelDate}
+                        setSentinelDate={setSentinelDate}
+                        sentinelOpacity={sentinelOpacity}
+                        setSentinelOpacity={setSentinelOpacity}
+                        sentinelPreset={sentinelPreset}
+                        setSentinelPreset={setSentinelPreset}
+                        onEntityClick={setSelectedEntity}
+                        onFlyTo={handleFlyTo}
+                        trackedSdr={trackedSdr}
+                        setTrackedSdr={setTrackedSdr}
+                        trackedScanner={trackedScanner}
+                        setTrackedScanner={setTrackedScanner}
+                        isMinimized={leftDataMinimized}
+                        onMinimizedChange={setLeftDataMinimized}
+                        viewBoundsRef={viewBoundsRef}
+                      />
+                    </ErrorBoundary>
+                  )
                 ) : (
                   <div className="sb-panel px-3 py-3 font-mono text-cyan-500/70" aria-busy="true">
                     <div className="sb-title text-cyan-400">{t('nav.dataLayers')}</div>
@@ -817,7 +980,7 @@ export default function Dashboard() {
               </div>
 
               {/* 2. MESHTASTIC CHAT (Middle) */}
-              {secondaryBootReady && (
+              {secondaryBootReady && appMode === 'analyst' && (
                 <div className="contents" style={{ direction: 'ltr' }}>
                   <MeshChat
                     onFlyTo={handleFlyTo}
@@ -833,7 +996,7 @@ export default function Dashboard() {
               )}
 
               {/* 3. TOOLS — Shodan, Recon, Supply Chain, Cyber Threats, Route & Traffic and AI Intel share one tabbed card */}
-              {secondaryBootReady && (
+              {secondaryBootReady && appMode === 'analyst' && (
                 <div className="contents" style={{ direction: 'ltr' }}>
                   <ToolsPanel
                     panels={{
@@ -899,9 +1062,11 @@ export default function Dashboard() {
               </button>
             </motion.div>
 
-            {/* RIGHT SIDEBAR TOGGLE TAB */}
-            <motion.div
-              className={`absolute right-0 top-[12.5rem] z-[201] pointer-events-auto hud-zone ${rightOpen ? 'sb-edge-right-open' : ''}`}
+            {appMode === 'analyst' && (
+              <>
+                {/* RIGHT SIDEBAR TOGGLE TAB */}
+                <motion.div
+                  className={`absolute right-0 top-[12.5rem] z-[201] pointer-events-auto hud-zone ${rightOpen ? 'sb-edge-right-open' : ''}`}
               animate={{ x: rightOpen ? -424 : 0 }}
               transition={{ type: 'spring', damping: 30, stiffness: 250 }}
             >
@@ -988,7 +1153,9 @@ export default function Dashboard() {
                   />
                 </ErrorBoundary>
               </div>
-            </motion.div>
+                </motion.div>
+              </>
+            )}
 
             {/* BOTTOM CENTER COORDINATE / LOCATION BAR — hidden when fullscreen overlays are open */}
             {!(selectedEntity?.type === 'region_dossier' && regionDossier?.sentinel2) && selectedEntity?.type !== 'cctv' && selectedEntity?.type !== 'news' && (
@@ -1032,14 +1199,18 @@ export default function Dashboard() {
                       </span>
                     </button>
                   )}
-                  <ErrorBoundary name="VoiceMicButton">
-                    <VoiceMicButton />
-                  </ErrorBoundary>
-                  <button type="button" aria-label="Open mission workspace" className="sb-chip flex items-center gap-2 px-5 py-2 text-[11px] font-mono tracking-[0.15em] uppercase text-cyan-300 hover:text-cyan-100" onClick={() => { voice.missions.setOpen(true); voice.openPanel(); }}><Target size={12} aria-hidden="true" />Missions</button>
-                  {voice.state.panelOpen && (
-                    <ErrorBoundary name="VoiceHudPanel">
-                      <VoiceHudPanel onSubmit={voice.submitText} onClose={voice.closePanel} missionWorkspace={voice.missions} />
-                    </ErrorBoundary>
+                  {appMode === 'analyst' && (
+                    <>
+                      <ErrorBoundary name="VoiceMicButton">
+                        <VoiceMicButton />
+                      </ErrorBoundary>
+                      <button type="button" aria-label="Open mission workspace" className="sb-chip flex items-center gap-2 px-5 py-2 text-[11px] font-mono tracking-[0.15em] uppercase text-cyan-300 hover:text-cyan-100" onClick={() => { voice.missions.setOpen(true); voice.openPanel(); }}><Target size={12} aria-hidden="true" />Missions</button>
+                      {voice.state.panelOpen && (
+                        <ErrorBoundary name="VoiceHudPanel">
+                          <VoiceHudPanel onSubmit={voice.submitText} onClose={voice.closePanel} missionWorkspace={voice.missions} />
+                        </ErrorBoundary>
+                      )}
+                    </>
                   )}
                 </div>
 
@@ -1088,26 +1259,28 @@ export default function Dashboard() {
                     </span>
                   </button>
 
-                  {/* Flat map / 3D globe */}
-                  <button
-                    type="button"
-                    onClick={() => setMapProjection((p) => (p === 'GLOBE' ? 'FLAT' : 'GLOBE'))}
-                    title={`Switch to ${mapProjection === 'GLOBE' ? 'the flat map' : 'the 3D globe'} (also under VIEW)`}
-                    aria-label={`Map view: ${mapProjection === 'GLOBE' ? 'globe' : 'flat'}. Click to switch.`}
-                    aria-pressed={mapProjection === 'GLOBE'}
-                    className="sb-style-cell group flex flex-col items-center w-[84px] -my-1 py-1 rounded-lg border border-transparent hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors cursor-pointer"
-                  >
-                    <span className="text-[11px] text-[var(--text-muted)] font-mono tracking-[0.14em] group-hover:text-cyan-300">
-                      {t('controls.projection')} ⇄
-                    </span>
-                    <span className="text-[14px] text-cyan-400 font-mono font-bold">{mapProjection}</span>
-                  </button>
+                  {/* Flat map / 3D globe (analyst mode) */}
+                  {appMode === 'analyst' && (
+                    <button
+                      type="button"
+                      onClick={() => setMapProjection((p) => (p === 'GLOBE' ? 'FLAT' : 'GLOBE'))}
+                      title={`Switch to ${mapProjection === 'GLOBE' ? 'the flat map' : 'the 3D globe'} (also under VIEW)`}
+                      aria-label={`Map view: ${mapProjection === 'GLOBE' ? 'globe' : 'flat'}. Click to switch.`}
+                      aria-pressed={mapProjection === 'GLOBE'}
+                      className="sb-style-cell group flex flex-col items-center w-[84px] -my-1 py-1 rounded-lg border border-transparent hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors cursor-pointer"
+                    >
+                      <span className="text-[11px] text-[var(--text-muted)] font-mono tracking-[0.14em] group-hover:text-cyan-300">
+                        {t('controls.projection')} ⇄
+                      </span>
+                      <span className="text-[14px] text-cyan-400 font-mono font-bold">{mapProjection}</span>
+                    </button>
+                  )}
 
                   {/* Divider */}
                   <div className="w-px h-6 bg-[var(--border-primary)]" />
 
-                  {/* Space Weather */}
-                  {(() => {
+                  {/* Space Weather (analyst mode) */}
+                  {appMode === 'analyst' && (() => {
                     const sw = spaceWeather as { kp_index?: number; kp_text?: string } | undefined;
                     return (
                       <div
@@ -1132,19 +1305,21 @@ export default function Dashboard() {
                     );
                   })()}
 
-                  {/* Divider */}
-                  <div className="w-px h-6 bg-[var(--border-primary)]" />
-
-                  {/* Feed Health */}
-                  <div className="flex items-center gap-3">
-                    {feedHealth.map((f) => (
-                      <div key={f.label} className="flex items-center gap-1 text-[10px] font-mono tracking-wider whitespace-nowrap">
-                        <span className={`feed-dot feed-dot-${f.status}`} />
-                        <span className="text-[var(--text-muted)]">{f.label}</span>
-                        <span className="text-cyan-400 font-bold">{f.count}</span>
+                  {/* Feed Health (analyst mode) */}
+                  {appMode === 'analyst' && (
+                    <>
+                      <div className="w-px h-6 bg-[var(--border-primary)]" />
+                      <div className="flex items-center gap-3">
+                        {feedHealth.map((f) => (
+                          <div key={f.label} className="flex items-center gap-1 text-[10px] font-mono tracking-wider whitespace-nowrap">
+                            <span className={`feed-dot feed-dot-${f.status}`} />
+                            <span className="text-[var(--text-muted)]">{f.label}</span>
+                            <span className="text-cyan-400 font-bold">{f.count}</span>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </>
+                  )}
                 </div>
               </motion.div>
             )}
@@ -1246,42 +1421,48 @@ export default function Dashboard() {
           style={{ backgroundSize: '100% 4px' }}
         ></div>
 
-        {/* WATCHLIST WIDGET */}
-        <WatchlistWidget
-          items={watchlistItems}
-          onRemove={removeFromWatchlist}
-          onClear={clearWatchlist}
-          onFlyTo={handleFlyTo}
-        />
+        {/* WATCHLIST WIDGET (analyst mode) */}
+        {appMode === 'analyst' && (
+          <WatchlistWidget
+            items={watchlistItems}
+            onRemove={removeFromWatchlist}
+            onClear={clearWatchlist}
+            onFlyTo={handleFlyTo}
+          />
+        )}
 
 
-        {/* SETTINGS PANEL */}
-        <ErrorBoundary name="SettingsPanel">
-          <SettingsPanel isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
-        </ErrorBoundary>
+        {/* SETTINGS PANEL (analyst mode) */}
+        {appMode === 'analyst' && (
+          <>
+            <ErrorBoundary name="SettingsPanel">
+              <SettingsPanel isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
+            </ErrorBoundary>
 
-        {/* MAP LEGEND */}
-        <ErrorBoundary name="MapLegend">
-          <MapLegend isOpen={legendOpen} onClose={() => setLegendOpen(false)} />
-        </ErrorBoundary>
+            {/* MAP LEGEND */}
+            <ErrorBoundary name="MapLegend">
+              <MapLegend isOpen={legendOpen} onClose={() => setLegendOpen(false)} />
+            </ErrorBoundary>
 
-        {/* KEYBOARD SHORTCUTS OVERLAY */}
-        <KeyboardShortcutsOverlay isOpen={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+            {/* KEYBOARD SHORTCUTS OVERLAY */}
+            <KeyboardShortcutsOverlay isOpen={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
 
-        {/* ALERT TOAST NOTIFICATIONS */}
-        <AlertToast
-          toasts={toasts}
-          onDismiss={dismissToast}
-          onFlyTo={handleFlyTo}
-        />
+            {/* ALERT TOAST NOTIFICATIONS */}
+            <AlertToast
+              toasts={toasts}
+              onDismiss={dismissToast}
+              onFlyTo={handleFlyTo}
+            />
 
-        {/* AIS UPSTREAM OUTAGE BANNER — renders only when AIS is configured
-            but the WebSocket upstream is unreachable. Tells users the empty
-            ocean isn't their fault. */}
-        <AisUpstreamBanner onOpenApiKeys={() => setSettingsOpen(true)} />
+            {/* AIS UPSTREAM OUTAGE BANNER — renders only when AIS is configured
+                but the WebSocket upstream is unreachable. Tells users the empty
+                ocean isn't their fault. */}
+            <AisUpstreamBanner onOpenApiKeys={() => setSettingsOpen(true)} />
+          </>
+        )}
 
-        {/* ONBOARDING MODAL */}
-        {showOnboarding && (
+        {/* ONBOARDING MODAL (analyst mode) */}
+        {appMode === 'analyst' && showOnboarding && (
           <OnboardingModal
             onClose={() => {
               setShowOnboarding(false);
@@ -1298,22 +1479,22 @@ export default function Dashboard() {
         )}
 
         {/* FIRST-RUN WARMUP NOTICE — shows once after onboarding */}
-        {!showOnboarding && showWarmupNotice && (
+        {appMode === 'analyst' && !showOnboarding && showWarmupNotice && (
           <StartupWarmupModal onClose={() => setShowWarmupNotice(false)} />
         )}
 
         {/* v0.4 CHANGELOG MODAL — shows once per version after onboarding */}
-        {!showOnboarding && !showWarmupNotice && showChangelog && (
+        {appMode === 'analyst' && !showOnboarding && !showWarmupNotice && showChangelog && (
           <ChangelogModal onClose={() => setShowChangelog(false)} />
         )}
 
         {/* SENTINEL HUB — first-time info modal (extracted to SentinelInfoModal.tsx) */}
-        {showSentinelInfo && (
+        {appMode === 'analyst' && showSentinelInfo && (
           <SentinelInfoModal onClose={() => setShowSentinelInfo(false)} />
         )}
 
         {/* SAR AOI EDITOR — portals to document.body internally */}
-        {(sarAoiEditorOpen || sarAoiDropMode) && (
+        {appMode === 'analyst' && (sarAoiEditorOpen || sarAoiDropMode) && (
           <SarAoiEditorModal
             onClose={() => { setSarAoiEditorOpen(false); setSarAoiDropMode(false); }}
             onRequestMapPick={() => { setSarAoiEditorOpen(false); setSarAoiDropMode(true); }}
@@ -1324,28 +1505,32 @@ export default function Dashboard() {
           />
         )}
 
-        {/* MESH TERMINAL */}
-        <MeshTerminal
-          isOpen={terminalOpen}
-          launchToken={terminalLaunchToken}
-          onClose={() => setTerminalOpen(false)}
-          onDmCount={setDmCount}
-          onSettingsClick={() => setSettingsOpen(true)}
-        />
+        {appMode === 'analyst' && (
+          <>
+            {/* MESH TERMINAL */}
+            <MeshTerminal
+              isOpen={terminalOpen}
+              launchToken={terminalLaunchToken}
+              onClose={() => setTerminalOpen(false)}
+              onDmCount={setDmCount}
+              onSettingsClick={() => setSettingsOpen(true)}
+            />
 
-        {showEntityGraph && selectedEntity && isEntityGraphEligible(selectedEntity) && (
-          <EntityGraphPanel entity={selectedEntity} onClose={() => setShowEntityGraph(false)} />
+            {showEntityGraph && selectedEntity && isEntityGraphEligible(selectedEntity) && (
+              <EntityGraphPanel entity={selectedEntity} onClose={() => setShowEntityGraph(false)} />
+            )}
+
+            {/* INFONET TERMINAL */}
+            <InfonetTerminal
+              isOpen={infonetOpen}
+              onClose={closeInfonet}
+              onOpenLiveGate={openLiveGateFromShell}
+              onOpenDeadDrop={openDeadDropFromShell}
+            />
+
+            <InfonetLeaveConfirm />
+          </>
         )}
-
-        {/* INFONET TERMINAL */}
-        <InfonetTerminal
-          isOpen={infonetOpen}
-          onClose={closeInfonet}
-          onOpenLiveGate={openLiveGateFromShell}
-          onOpenDeadDrop={openDeadDropFromShell}
-        />
-
-        <InfonetLeaveConfirm />
 
         {/* BACKEND DISCONNECTED BANNER */}
         {backendStatus === 'disconnected' && (
@@ -1367,33 +1552,43 @@ export default function Dashboard() {
             })()}
           </div>
         )}
-        {/* BOTTOM TICKER TOGGLE TAB — moved to center-right to avoid panel overlap */}
-        <motion.div
-           className={`absolute bottom-0 right-6 z-[8001] pointer-events-auto hud-zone transition-opacity duration-300 ${tickerOpen ? 'opacity-100' : 'opacity-40 hover:opacity-100'}`}
-           animate={{ y: tickerOpen ? -28 : 0 }}
-           transition={{ type: 'spring', damping: 30, stiffness: 250 }}
-        >
-          <button
-            onClick={toggleTickerByUser}
-            className="flex items-center gap-2 px-3 py-1 sb-edge-tab border border-b-0 rounded-t-lg text-cyan-400/80 hover:text-cyan-400 hover:bg-cyan-950/60 hover:border-cyan-500/40 transition-colors"
-          >
-            <div className="text-[10px] font-mono tracking-[0.25em] font-bold uppercase">
-              {t('nav.markets')}
-            </div>
-            {tickerOpen ? <ChevronDown size={10} /> : <ChevronUp size={10} />}
-          </button>
-        </motion.div>
+        {appMode === 'analyst' && (
+          <>
+            {/* BOTTOM TICKER TOGGLE TAB — moved to center-right to avoid panel overlap */}
+            <motion.div
+               className={`absolute bottom-0 right-6 z-[8001] pointer-events-auto hud-zone transition-opacity duration-300 ${tickerOpen ? 'opacity-100' : 'opacity-40 hover:opacity-100'}`}
+               animate={{ y: tickerOpen ? -28 : 0 }}
+               transition={{ type: 'spring', damping: 30, stiffness: 250 }}
+            >
+              <button
+                onClick={toggleTickerByUser}
+                className="flex items-center gap-2 px-3 py-1 sb-edge-tab border border-b-0 rounded-t-lg text-cyan-400/80 hover:text-cyan-400 hover:bg-cyan-950/60 hover:border-cyan-500/40 transition-colors"
+              >
+                <div className="text-[10px] font-mono tracking-[0.25em] font-bold uppercase">
+                  {t('nav.markets')}
+                </div>
+                {tickerOpen ? <ChevronDown size={10} /> : <ChevronUp size={10} />}
+              </button>
+            </motion.div>
 
-        {/* GLOBAL MARKETS TICKER (BOTTOM ANCHOR) */}
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 z-[8000] h-7"
-          animate={{ y: tickerOpen ? 0 : 28 }}
-          transition={{ type: 'spring', damping: 30, stiffness: 250 }}
-        >
-          <ErrorBoundary name="GlobalTicker">
-            <GlobalTicker />
-          </ErrorBoundary>
-        </motion.div>
+            {/* GLOBAL MARKETS TICKER (BOTTOM ANCHOR) */}
+            <motion.div
+              className="absolute bottom-0 left-0 right-0 z-[8000] h-7"
+              animate={{ y: tickerOpen ? 0 : 28 }}
+              transition={{ type: 'spring', damping: 30, stiffness: 250 }}
+            >
+              <ErrorBoundary name="GlobalTicker">
+                <GlobalTicker />
+              </ErrorBoundary>
+            </motion.div>
+          </>
+        )}
+
+        <AnalystModeModal
+          open={analystModalOpen}
+          onClose={() => setAnalystModalOpen(false)}
+          onUnlocked={handleAnalystUnlocked}
+        />
 
       </main>
     </>
