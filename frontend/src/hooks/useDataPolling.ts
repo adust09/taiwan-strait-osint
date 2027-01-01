@@ -211,6 +211,12 @@ export function useDataPolling() {
   const slowEtag = useRef<string | null>(null);
 
   useEffect(() => {
+    // Public Cloudflare builds are read-only and serve preparedness data from
+    // their own Worker routes; skip the full live-data polling loop entirely.
+    if (process.env.NEXT_PUBLIC_CIVILIAN_ONLY === '1') {
+      setStoreBackendStatus('connected');
+      return;
+    }
     // Expose refs so pausePolling/resumePolling can invalidate ETags
     _fastEtagRef = fastEtag;
     _slowEtagRef = slowEtag;

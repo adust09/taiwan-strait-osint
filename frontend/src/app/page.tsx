@@ -87,6 +87,7 @@ import { LocateBar } from './LocateBar';
 import { SentinelInfoModal } from './SentinelInfoModal';
 import SarAoiEditorModal from '@/components/SarAoiEditorModal';
 import { loadAppMode, saveAppMode, type AppMode } from '@/lib/appMode';
+import { CIVILIAN_ONLY_DEPLOYMENT } from '@/lib/deployment';
 import {
   DEFAULT_PREPAREDNESS_LAYERS,
   loadPreparednessLayers,
@@ -176,7 +177,7 @@ export default function Dashboard() {
   }, [marketStocks]);
 
   useEffect(() => {
-    setAppMode(loadAppMode());
+    setAppMode(CIVILIAN_ONLY_DEPLOYMENT ? 'civilian' : loadAppMode());
     setPreparednessLayers(loadPreparednessLayers());
     setAppModeHydrated(true);
   }, []);
@@ -210,6 +211,7 @@ export default function Dashboard() {
   // Sentinel-info modal flow). Fire-and-forget — the cache stays false
   // until resolved so the UI fails safely.
   useEffect(() => {
+    if (CIVILIAN_ONLY_DEPLOYMENT) return;
     void checkBackendSentinelStatus();
   }, []);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -389,10 +391,10 @@ export default function Dashboard() {
       (bootSignals.news?.length || 0) > 0 ||
       bootSignals.threat_level,
   );
-  const [secondaryBootReady, setSecondaryBootReady] = useState(false);
+  const [secondaryBootReady, setSecondaryBootReady] = useState(CIVILIAN_ONLY_DEPLOYMENT);
 
   useEffect(() => {
-    if (secondaryBootReady) return;
+    if (secondaryBootReady || CIVILIAN_ONLY_DEPLOYMENT) return;
     const delay = criticalPaintReady ? 900 : 5500;
     const id = window.setTimeout(() => setSecondaryBootReady(true), delay);
     return () => window.clearTimeout(id);
@@ -675,6 +677,7 @@ export default function Dashboard() {
   }, []);
 
   const requestAnalystMode = useCallback(() => {
+    if (CIVILIAN_ONLY_DEPLOYMENT) return;
     if (operatorSession) {
       setAppMode('analyst');
     } else {

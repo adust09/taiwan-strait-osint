@@ -214,6 +214,7 @@ graphify-out/
 docs/*
 !docs/OUTBOUND_DATA.md
 !docs/PREPAREDNESS.md
+!docs/CLOUDFLARE.md
 !docs/HOMEPAGE_WIDGET.md
 !docs/production-hardening.md
 !docs/contributor-map.md
@@ -322,3 +323,8 @@ backend/tests/test_carrier_tracker_region_centers.py
 
 # Generated from the installed MapLibre dependency by next.config.ts
 /frontend/public/maplibre-gl-worker.mjs
+
+# Cloudflare deployment local state
+cloudflare/.wrangler/
+cloudflare/.dev.vars
+cloudflare/.data/

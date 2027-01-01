@@ -35,6 +35,25 @@ read-only **Civilian mode** as the default experience.
 > nationality-specific; opening and acceptance are not guaranteed. Follow
 > local authorities in an emergency.
 
+### Public Cloudflare deployment
+
+The public civilian site is live at:
+
+**https://straitwatch.shoukitsuda.workers.dev**
+
+It runs on Cloudflare Workers Static Assets (free plan): the Next.js app is
+statically exported in civilian-only mode and the shelter snapshots are shipped
+as static assets under `/data/preparedness`. Only live official alerts call a
+small Worker endpoint. Analyst mode and the FastAPI backend stay in the
+self-hosted deployment below. See [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md).
+
+```bash
+cd cloudflare
+npm install
+npx wrangler login       # once
+npm run deploy           # builds export + static data and deploys
+```
+
 ### Run this fork locally
 
 ```bash
